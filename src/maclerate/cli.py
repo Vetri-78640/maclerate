@@ -6,6 +6,18 @@ from .bench import run_matmul_bench
 from .system import system_info
 
 
+def format_bench(bench):
+    """One readable line per precision; a failed precision shows its error instead of a number."""
+    lines = [f"device: {bench['device']}, matrix size {bench['n']}, {bench['repeats']} runs each"]
+    for name in ("fp32", "fp16", "bf16"):
+        v = bench[name]
+        if isinstance(v, dict):
+            lines.append(f"{name}: {v['median']} TFLOPS (min {v['min']}, max {v['max']})")
+        else:
+            lines.append(f"{name}: {v}")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="maclerate", description="Measure and speed up PyTorch on Apple Silicon.")
     p.add_argument("--version", action="version", version=__version__)
@@ -21,7 +33,7 @@ def main(argv=None):
         if args.json:
             print(json.dumps(result, indent=2))
         else:
-            print("\n".join(f"{k}: {v}" for k, v in result["matmul_tflops"].items()))
+            print(format_bench(result["matmul_tflops"]))
 
 if __name__ == "__main__":
     main()

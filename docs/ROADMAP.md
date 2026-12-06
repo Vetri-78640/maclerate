@@ -4,7 +4,7 @@ Each milestone is tracked as a GitHub milestone with issues. Dates are not promi
 
 ## v0.1 - measure and report (in progress)
 - [x] `maclerate info`, `maclerate bench` with JSON output
-- [ ] Repeated runs with median and spread, so results stop depending on one noisy run
+- [x] Repeated runs with median and spread, so results stop depending on one noisy run
 - [ ] Results schema check in CI
 - [ ] Community results folder and a generated table
 

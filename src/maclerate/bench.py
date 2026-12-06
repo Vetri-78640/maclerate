@@ -1,4 +1,5 @@
 """Raw matrix-multiply throughput per precision, the first measurement maclerate makes."""
+import statistics
 import time
 
 import torch
@@ -34,14 +35,20 @@ def matmul_tflops(dtype, n=4096, iters=20, device=None):
     return iters * 2 * n ** 3 / (time.perf_counter() - start) / 1e12
 
 
-def run_matmul_bench(device=None, n=None, iters=20):
-    """Return {precision: TFLOPS or error string}. A precision that fails is reported, not hidden."""
+def run_matmul_bench(device=None, n=None, iters=20, repeats=5):
+    """Return per-precision TFLOPS as median, min and max over `repeats` runs.
+
+    A single run varies by up to about 15 percent with load and temperature on a laptop, so one number is not a result.
+    A precision the backend cannot run is reported as "failed: <ErrorName>", never hidden and never a crash.
+    """
     device = _device(device)
     n = n or (4096 if device != "cpu" else 1024)
-    out = {"device": device, "n": n}
+    out = {"device": device, "n": n, "repeats": repeats}
     for name, dt in DTYPES.items():
         try:
-            out[name] = round(matmul_tflops(dt, n=n, iters=iters, device=device), 3)
+            runs = [matmul_tflops(dt, n=n, iters=iters, device=device) for _ in range(repeats)]
+            out[name] = {"median": round(statistics.median(runs), 3), "min": round(min(runs), 3),
+                         "max": round(max(runs), 3)}
         except Exception as exc:  # unsupported dtype on this backend
             out[name] = f"failed: {type(exc).__name__}"
     return out

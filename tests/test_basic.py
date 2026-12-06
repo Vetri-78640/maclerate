@@ -17,8 +17,32 @@ def test_matmul_positive_on_cpu():
 
 
 def test_bench_reports_every_precision():
-    out = run_matmul_bench(device="cpu", n=128, iters=2)
-    assert {"fp32", "fp16", "bf16", "device", "n"} <= set(out)
+    out = run_matmul_bench(device="cpu", n=128, iters=2, repeats=3)
+    assert {"fp32", "fp16", "bf16", "device", "n", "repeats"} <= set(out)
+
+
+def test_bench_reports_median_and_spread():
+    out = run_matmul_bench(device="cpu", n=128, iters=2, repeats=4)
+    v = out["fp32"]
+    assert out["repeats"] == 4 and v["min"] <= v["median"] <= v["max"] and v["min"] > 0
+
+
+def test_failed_precision_is_reported_and_the_cli_stays_readable(monkeypatch, capsys):
+    import maclerate.bench as bench
+
+    real = bench.matmul_tflops
+
+    def flaky(dtype, **kw):
+        if dtype == torch.float16:
+            raise RuntimeError("fp16 not supported here")
+        return real(dtype, **kw)
+
+    monkeypatch.setattr(bench, "matmul_tflops", flaky)
+    out = bench.run_matmul_bench(device="cpu", n=64, iters=1, repeats=2)
+    assert out["fp16"] == "failed: RuntimeError" and isinstance(out["fp32"], dict)
+    from maclerate.cli import format_bench
+    text = format_bench(out)
+    assert "fp16: failed: RuntimeError" in text and "fp32:" in text and "TFLOPS" in text
 
 
 def test_cli_info_prints_json(capsys):

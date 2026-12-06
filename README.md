@@ -123,7 +123,7 @@ It times training steps at growing batch sizes until one runs out of memory, the
 
 ```bash
 maclerate info            # chip, memory, torch and mlx versions, whether MPS is available
-maclerate bench           # matrix-multiply TFLOPS for fp32, fp16 and bf16
+maclerate bench           # matrix-multiply TFLOPS for fp32, fp16 and bf16: median, min and max of 5 runs
 maclerate bench --json    # the same, as a file you can contribute to results/
 ```
 
@@ -135,6 +135,8 @@ Measured on one Apple M3 Pro (18 GB), torch 2.10. Small synthetic models, so tre
 - fp16 stalled silently when the loss scale was small. bf16 did not.
 - `torch.compile` failed to compile a small transformer on this setup (an Inductor error), so it is not offered as a candidate yet.
 
+On an idle M3 Pro, `maclerate bench` gives fp32 4.1, fp16 4.6 and bf16 4.6 TFLOPS (5 runs, spread under 2 percent).
+
 If your Mac or model behaves differently, that is useful: please [share a result](CONTRIBUTING.md).
 
 ## Roadmap
@@ -142,7 +144,7 @@ If your Mac or model behaves differently, that is useful: please [share a result
 | version | goal | tracking |
 |---|---|---|
 | done | precision tuning, correctness gate, report, batch-size sweep | issues #6, #7, #8, #9, #10 |
-| v0.1 | repeated measurements, community results table | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
+| v0.1 | community results table (repeated measurements are done) | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
 | v0.2 | batch-size sweep with out-of-memory handling | [milestone](https://github.com/Vetri-78640/maclerate/milestone/2) |
 | v0.3 | fused attention and `torch.compile` probe | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |
 | v0.4 | sustained versus burst throughput, memory pressure | [milestone](https://github.com/Vetri-78640/maclerate/milestone/4) |
@@ -156,7 +158,7 @@ The easiest first contribution takes two minutes: run `maclerate bench --json` o
 
 - Developed and measured on one machine. Other chips and CUDA are untested.
 - GitHub-hosted macOS runners have no GPU, so CI runs on the CPU; tests that need an Apple GPU skip themselves there and are run locally.
-- Timing noise on a laptop is about 10 to 15 percent. Repeated and sustained measurements are planned (see the roadmap).
+- Timing noise on a laptop depends on load: about 1 percent on an idle M3 Pro, but 15 percent or more with other work running (`maclerate bench` reports median, min and max for this reason; `tune` and the batch sweep do not repeat runs yet). Close other apps before measuring.
 - Short runs can miss failures that appear late in training.
 
 ## Citing
