@@ -152,7 +152,7 @@ If your Mac or model behaves differently, that is useful: please [share a result
 
 ## Contributing
 
-The easiest first contribution takes two minutes: run `maclerate bench --json` on your Mac and open a pull request that adds the file to [results/](results/). Open issues are in the [issue tracker](https://github.com/Vetri-78640/maclerate/issues); several are marked `good first issue`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The one rule: a change that makes something faster must show that results are unchanged.
+The easiest first contribution takes two minutes: run `maclerate bench --json` on your Mac and open a pull request that adds the file to [results/](results/). Open issues are in the [issue tracker](https://github.com/Vetri-78640/maclerate/issues) and on the [roadmap board](https://github.com/users/Vetri-78640/projects/2); several are marked `good first issue`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The one rule: a change that makes something faster must show that results are unchanged.
 
 ## Limits
 
