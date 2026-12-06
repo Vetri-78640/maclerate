@@ -125,6 +125,7 @@ It times training steps at growing batch sizes until one runs out of memory, the
 maclerate info            # chip, memory, torch and mlx versions, whether MPS is available
 maclerate bench           # matrix-multiply TFLOPS for fp32, fp16 and bf16: median, min and max of 5 runs
 maclerate bench --json    # the same, as a file you can contribute to results/
+maclerate table           # Markdown table of every file in results/
 ```
 
 ## What the evidence says so far
@@ -152,7 +153,7 @@ If your Mac or model behaves differently, that is useful: please [share a result
 
 ## Contributing
 
-The easiest first contribution takes two minutes: run `maclerate bench --json` on your Mac and open a pull request that adds the file to [results/](results/). Open issues are in the [issue tracker](https://github.com/Vetri-78640/maclerate/issues) and on the [roadmap board](https://github.com/users/Vetri-78640/projects/2); several are marked `good first issue`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The one rule: a change that makes something faster must show that results are unchanged.
+The easiest first contribution takes two minutes: run `maclerate bench --json` on your Mac and open a pull request that adds the file to [results/](results/). The measured table is in [results/TABLE.md](results/TABLE.md). Open issues are in the [issue tracker](https://github.com/Vetri-78640/maclerate/issues) and on the [roadmap board](https://github.com/users/Vetri-78640/projects/2); several are marked `good first issue`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The one rule: a change that makes something faster must show that results are unchanged.
 
 ## Limits
 

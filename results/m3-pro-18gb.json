@@ -1,0 +1,9 @@
+{
+  "maclerate": "0.0.2",
+  "system": {"platform": "Darwin", "machine": "arm64", "chip": "Apple M3 Pro", "memory_gb": 18.0,
+             "cpu_cores": "11", "python": "3.10.11", "torch": "2.10.0", "mlx": null, "mps_available": true},
+  "matmul_tflops": {"device": "mps", "n": 4096, "repeats": 5,
+                    "fp32": {"median": 4.119, "min": 4.083, "max": 4.137},
+                    "fp16": {"median": 4.564, "min": 4.484, "max": 4.601},
+                    "bf16": {"median": 4.594, "min": 4.426, "max": 4.601}}
+}

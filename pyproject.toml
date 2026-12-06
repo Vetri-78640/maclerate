@@ -23,7 +23,7 @@ classifiers = [
 
 [project.optional-dependencies]
 mlx = ["mlx>=0.20"]
-dev = ["pytest>=7", "ruff"]
+dev = ["pytest>=7", "ruff", "jsonschema>=4"]
 
 [project.scripts]
 maclerate = "maclerate.cli:main"

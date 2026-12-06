@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "maclerate result",
+  "type": "object",
+  "required": ["maclerate", "system", "matmul_tflops"],
+  "properties": {
+    "maclerate": {"type": "string"},
+    "system": {
+      "type": "object",
+      "required": ["platform", "machine", "python", "torch", "mps_available"],
+      "properties": {
+        "platform": {"type": "string"},
+        "machine": {"type": "string"},
+        "chip": {"type": ["string", "null"]},
+        "memory_gb": {"type": ["number", "null"]},
+        "cpu_cores": {"type": ["string", "integer", "null"]},
+        "python": {"type": "string"},
+        "torch": {"type": "string"},
+        "mlx": {"type": ["string", "null"]},
+        "mps_available": {"type": "boolean"}
+      }
+    },
+    "matmul_tflops": {
+      "type": "object",
+      "required": ["device", "n", "repeats", "fp32", "fp16", "bf16"],
+      "properties": {
+        "device": {"enum": ["mps", "cpu", "cuda"]},
+        "n": {"type": "integer", "minimum": 1},
+        "repeats": {"type": "integer", "minimum": 1},
+        "fp32": {"$ref": "#/$defs/precision"},
+        "fp16": {"$ref": "#/$defs/precision"},
+        "bf16": {"$ref": "#/$defs/precision"}
+      }
+    }
+  },
+  "$defs": {
+    "precision": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["median", "min", "max"],
+          "properties": {
+            "median": {"type": "number", "exclusiveMinimum": 0},
+            "min": {"type": "number", "exclusiveMinimum": 0},
+            "max": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        {"type": "string", "pattern": "^failed: "}
+      ]
+    }
+  }
+}

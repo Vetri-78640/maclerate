@@ -7,7 +7,7 @@ Thank you for helping. Small contributions count.
 1. `pip install -e .` in a clone of this repo.
 2. Run `maclerate bench --json > results/<chip>-<memory>gb.json`, for example `results/m3-pro-18gb.json`.
 3. Close other heavy apps first. The command already repeats each measurement 5 times; if min and max differ by more than about 5 percent, something else was using the machine, so run it again.
-4. Open a pull request. The file must match [results/README.md](results/README.md). No personal information belongs in it; check the file before you submit.
+4. Open a pull request. The file must match [results/README.md](results/README.md). No personal information belongs in it; check the file before you submit. Then run `maclerate table > results/TABLE.md` and commit the table too.
 
 ## code contributions
 

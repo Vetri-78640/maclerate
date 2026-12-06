@@ -3,6 +3,7 @@ import json
 
 from . import __version__
 from .bench import run_matmul_bench
+from .results import build_table
 from .system import system_info
 
 
@@ -25,8 +26,12 @@ def main(argv=None):
     sub.add_parser("info", help="describe this machine")
     b = sub.add_parser("bench", help="matrix-multiply throughput per precision")
     b.add_argument("--json", action="store_true", help="print the result as one JSON document (for results/)")
+    t = sub.add_parser("table", help="print the Markdown table of a results folder")
+    t.add_argument("folder", nargs="?", default="results")
     args = p.parse_args(argv)
-    if args.cmd == "info":
+    if args.cmd == "table":
+        print(build_table(args.folder), end="")
+    elif args.cmd == "info":
         print(json.dumps(system_info(), indent=2))
     else:
         result = {"maclerate": __version__, "system": system_info(), "matmul_tflops": run_matmul_bench()}
