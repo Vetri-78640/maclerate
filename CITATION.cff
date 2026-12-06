@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use maclerate in research, please cite it as below."
+title: "maclerate: correctness-checked speedups for PyTorch on Apple Silicon"
+type: software
+authors:
+  - alias: "Vetri-78640"
+repository-code: "https://github.com/Vetri-78640/maclerate"
+license: MIT
+version: 0.0.2
+date-released: 2026-12-06
+keywords: [apple-silicon, pytorch, mps, benchmarking, mixed-precision, correctness]

@@ -1,0 +1,258 @@
+[
+ {
+  "model": "mlp",
+  "seed": 0,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.874,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 0,
+  "precision": "bf16",
+  "progress_ratio": 1.0,
+  "speedup": 0.9,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 1,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.791,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 1,
+  "precision": "bf16",
+  "progress_ratio": 1.0,
+  "speedup": 1.222,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 2,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.675,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 2,
+  "precision": "bf16",
+  "progress_ratio": 1.0,
+  "speedup": 0.648,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 3,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.725,
+  "status": "ok"
+ },
+ {
+  "model": "mlp",
+  "seed": 3,
+  "precision": "bf16",
+  "progress_ratio": 1.0,
+  "speedup": 0.688,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 0,
+  "precision": "fp16",
+  "progress_ratio": 0.9998,
+  "speedup": 1.132,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 0,
+  "precision": "bf16",
+  "progress_ratio": 1.0017,
+  "speedup": 1.119,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 1,
+  "precision": "fp16",
+  "progress_ratio": 1.0009,
+  "speedup": 1.044,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 1,
+  "precision": "bf16",
+  "progress_ratio": 0.9993,
+  "speedup": 0.949,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 2,
+  "precision": "fp16",
+  "progress_ratio": 1.0001,
+  "speedup": 0.977,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 2,
+  "precision": "bf16",
+  "progress_ratio": 1.0015,
+  "speedup": 1.07,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 3,
+  "precision": "fp16",
+  "progress_ratio": 0.9976,
+  "speedup": 1.079,
+  "status": "ok"
+ },
+ {
+  "model": "cnn",
+  "seed": 3,
+  "precision": "bf16",
+  "progress_ratio": 0.9964,
+  "speedup": 1.04,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 0,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.899,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 0,
+  "precision": "bf16",
+  "progress_ratio": 0.9998,
+  "speedup": 0.892,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 1,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.841,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 1,
+  "precision": "bf16",
+  "progress_ratio": 0.9999,
+  "speedup": 0.774,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 2,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.879,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 2,
+  "precision": "bf16",
+  "progress_ratio": 0.9997,
+  "speedup": 0.912,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 3,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.833,
+  "status": "ok"
+ },
+ {
+  "model": "transformer",
+  "seed": 3,
+  "precision": "bf16",
+  "progress_ratio": 1.0002,
+  "speedup": 0.833,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 0,
+  "precision": "fp16",
+  "progress_ratio": 1.0001,
+  "speedup": 0.981,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 0,
+  "precision": "bf16",
+  "progress_ratio": 1.001,
+  "speedup": 0.932,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 1,
+  "precision": "fp16",
+  "progress_ratio": 1.0002,
+  "speedup": 1.059,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 1,
+  "precision": "bf16",
+  "progress_ratio": 1.0,
+  "speedup": 1.103,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 2,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.956,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 2,
+  "precision": "bf16",
+  "progress_ratio": 1.0002,
+  "speedup": 0.842,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 3,
+  "precision": "fp16",
+  "progress_ratio": 1.0,
+  "speedup": 0.947,
+  "status": "ok"
+ },
+ {
+  "model": "lstm",
+  "seed": 3,
+  "precision": "bf16",
+  "progress_ratio": 0.9991,
+  "speedup": 0.898,
+  "status": "ok"
+ }
+]

@@ -1,46 +1,140 @@
 # maclerate
 
-[![CI](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml/badge.svg)](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+**Find out whether a faster PyTorch configuration on your Mac still trains the same model.**
 
-Measure and speed up PyTorch training and inference on Apple Silicon, and check that the speedup did not break the model.
+[![CI](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml/badge.svg)](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status: early alpha (v0.0.1).** Today it reports your machine and measures matrix-multiply speed per precision. The tuner described below is on the [roadmap](docs/ROADMAP.md) and tracked in [issues](https://github.com/Vetri-78640/maclerate/issues). Nothing here is a finished speedup tool yet, and this README only claims what exists.
+`maclerate` trains your model for a few dozen steps under different precisions, times each one, and keeps a faster configuration only if it passes a correctness gate: finite losses, the same first-step loss as fp32, and the same training progress as fp32. If nothing is clearly faster and correct, it tells you to stay with fp32.
 
-## why this exists
+> **Status: early alpha (v0.0.2).** Precision tuning and the correctness gate work and are tested. Batch size, attention and `torch.compile` tuning are on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
 
-- PyTorch on a Mac runs through the MPS backend, and its speed depends on choices most people never test: precision, batch size, attention implementation, whether `torch.compile` works at all.
-- The tools that automate those choices (for example PyTorch AutoTune) target CUDA GPUs and check only that outputs are finite, not that training still works.
-- A real case: on an M3 Pro, an fp16 version of a transformer *silently stalled* (loss stuck at 2.10 instead of 1.86, no error). A tuner that only measures speed would have picked it. maclerate's design rule is that **a faster configuration that changes the result is not a speedup**.
+## Why this exists
 
-## what works today
+PyTorch runs on Apple GPUs through the MPS backend, and its speed depends on choices most people never test. Tools that automate those choices measure speed and nothing else. That is a problem, because a configuration can be faster *and quietly broken*. The case that started this project, measured on an M3 Pro: a transformer trained with fp16 matrix multiplies raised no error, but its loss stalled at 2.10 while fp32 and bf16 reached 1.86.
+
+`maclerate` is built around one rule: **a speedup that changes the result is not a speedup.**
+
+## Install
 
 ```bash
-pip install -e .            # from a clone of this repo
-maclerate info              # chip, memory, torch and mlx versions, whether MPS is available
-maclerate bench             # TFLOPS for fp32, fp16 and bf16 matrix multiplies
-maclerate bench --json      # the same, as a file you can contribute to results/
+git clone https://github.com/Vetri-78640/maclerate.git
+cd maclerate
+pip install -e .
 ```
 
-Example on an M3 Pro (18 GB), torch 2.10, while the machine was busy: fp32 3.5, fp16 3.9, bf16 4.3 TFLOPS. Repeat runs differ by up to about 15 percent depending on load and temperature, which is why repeated and sustained measurements are on the roadmap.
+Needs Python 3.10 or newer and PyTorch 2.1 or newer. It runs on CPU and CUDA too, but it is developed and measured only on Apple Silicon.
 
-## what is planned
+## Quick start
 
-1. `tune(model, loss_fn, batch)`: try precision, batch size, attention kernel, memory format and `torch.compile` where they work, and return the fastest configuration that passes the checks below.
-2. A correctness gate on every candidate: finite outputs, matching loss within a tolerance, and a short training run whose loss curve must follow the baseline.
-3. Memory and thermal awareness for unified-memory laptops: burst versus sustained throughput, and a batch size that avoids swapping.
-4. A community results table across M1 to M5 chips, built from files people contribute to [results/](results/).
-5. Hints about when MLX would be faster, without converting your model.
+```python
+import torch
+import torch.nn as nn
+from maclerate import tune
 
-## contributing
+model = nn.Sequential(nn.Linear(64, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(), nn.Linear(256, 1))
+x = torch.randn(512, 64)
+y = x[:, :8].sum(1, keepdim=True)
 
-Contributions are welcome, including very small ones. The easiest first contribution is running `maclerate bench --json` on your Mac and opening a pull request that adds the file to `results/`. See [CONTRIBUTING.md](CONTRIBUTING.md). Work is tracked in [issues](https://github.com/Vetri-78640/maclerate/issues) and [milestones](https://github.com/Vetri-78640/maclerate/milestones).
+def loss_fn(m, batch):
+    inputs, targets = batch
+    return ((m(inputs) - targets) ** 2).mean()
 
-## limits you should know about
+report = tune(model, loss_fn, [(x, y)])
+print(report)
+```
 
-- Developed and measured on one machine (Apple M3 Pro). Other chips and CUDA are untested.
-- GitHub-hosted macOS runners have no GPU access, so continuous integration tests run on the CPU. GPU behaviour is verified by contributors on real hardware.
-- The speed numbers depend on the model. Do not expect the gains seen on one transformer to carry to every model.
+Output on an M3 Pro (18 GB), torch 2.10, idle machine, one run:
 
-## licence
+```
+maclerate tune on mps, 40 training steps per candidate
+precision status      ms/step  speedup  notes
+fp32      ok              1.4    1.00x  
+fp16      ok              1.8    0.81x  
+bf16      ok              1.6    0.86x  
+best: fp32 (no passing candidate was at least 1.10x faster)
+```
+
+On this small model half precision is *slower* than fp32, so the tool recommends staying put. That is a real and common outcome, not a failure.
+
+## The correctness gate in action
+
+```python
+def small_loss(m, batch):
+    inputs, targets = batch
+    return ((m(inputs) - targets) ** 2).mean() * 1e-7   # a mean over many tokens gives losses this small
+
+print(tune(model, small_loss, [(x, y)]))
+```
+
+```
+precision status      ms/step  speedup  notes
+fp32      ok              1.4    1.00x  
+fp16      rejected        1.8    0.80x  training stalled: it reduced the loss by 0.0% of what fp32 did (needs at least 90%)
+bf16      ok              1.7    0.83x  
+best: fp32 (no passing candidate was at least 1.10x faster)
+```
+
+Here fp16 ran without any error and learned nothing. A tool that only timed it could have recommended it. Runnable versions are in [examples/](examples/).
+
+## How the gate decides
+
+Every candidate starts from the same weights and sees the same batches as the fp32 baseline.
+
+| check | passes when | default |
+|---|---|---|
+| finite | every loss value is finite | - |
+| first step | first-step loss is within a relative tolerance of fp32's | 2% |
+| progress | loss reduction is at least this fraction of fp32's | 90% |
+
+A passing candidate is recommended only if it is also at least 1.10x faster than fp32, because smaller differences are inside run-to-run noise on a laptop. The defaults rest on a calibration across four model types: healthy half-precision runs stayed within 0.4% of fp32's training progress (32 runs, lowest ratio 0.996). Details, the full table and the limits are in [docs/GATE.md](docs/GATE.md).
+
+**What the gate does not check:** your validation accuracy. It watches the training loss. Evaluate your own metric before adopting a configuration.
+
+## Measurement tools
+
+```bash
+maclerate info            # chip, memory, torch and mlx versions, whether MPS is available
+maclerate bench           # matrix-multiply TFLOPS for fp32, fp16 and bf16
+maclerate bench --json    # the same, as a file you can contribute to results/
+```
+
+## What the evidence says so far
+
+Measured on one Apple M3 Pro (18 GB), torch 2.10. Small synthetic models, so treat these as one data point:
+
+- Half-precision autocast gave **no speedup** on four small model types (MLP, CNN, transformer, LSTM): median 0.76x to 1.06x against fp32. The raw matrix-multiply gain of fp16 over fp32 on this chip is only about 10 percent.
+- fp16 stalled silently when the loss scale was small. bf16 did not.
+- `torch.compile` failed to compile a small transformer on this setup (an Inductor error), so it is not offered as a candidate yet.
+
+If your Mac or model behaves differently, that is useful: please [share a result](CONTRIBUTING.md).
+
+## Roadmap
+
+| version | goal | tracking |
+|---|---|---|
+| v0.0.2 (now) | precision tuning, correctness gate, report | issues #6, #7, #8, #10 |
+| v0.1 | repeated measurements, community results table | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
+| v0.2 | batch-size sweep with out-of-memory handling | [milestone](https://github.com/Vetri-78640/maclerate/milestone/2) |
+| v0.3 | fused attention and `torch.compile` probe | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |
+| v0.4 | sustained versus burst throughput, memory pressure | [milestone](https://github.com/Vetri-78640/maclerate/milestone/4) |
+| v0.5 | hints about when MLX would be faster, case studies | [milestone](https://github.com/Vetri-78640/maclerate/milestone/5) |
+
+## Contributing
+
+The easiest first contribution takes two minutes: run `maclerate bench --json` on your Mac and open a pull request that adds the file to [results/](results/). Open issues are in the [issue tracker](https://github.com/Vetri-78640/maclerate/issues); several are marked `good first issue`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The one rule: a change that makes something faster must show that results are unchanged.
+
+## Limits
+
+- Developed and measured on one machine. Other chips and CUDA are untested.
+- GitHub-hosted macOS runners have no GPU, so CI runs on the CPU; tests that need an Apple GPU skip themselves there and are run locally.
+- Timing noise on a laptop is about 10 to 15 percent. Repeated and sustained measurements are planned (see the roadmap).
+- Short runs can miss failures that appear late in training.
+
+## Citing
+
+If this is useful in research, see [CITATION.cff](CITATION.cff).
+
+## Licence
 
 MIT, see [LICENSE](LICENSE).

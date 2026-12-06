@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maclerate"
-version = "0.0.1"
+version = "0.0.2"
 description = "Measure and speed up PyTorch training and inference on Apple Silicon, with correctness checks."
 readme = "README.md"
+keywords = ["apple silicon", "pytorch", "mps", "metal", "mixed precision", "autocast", "benchmark", "autotune", "mlx"]
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = ["torch>=2.1"]
@@ -41,6 +42,7 @@ markers = ["mps: needs an Apple GPU (not available on GitHub-hosted runners)"]
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["experiments"]   # one-off research scripts, kept readable but not linted
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
