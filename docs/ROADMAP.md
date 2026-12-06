@@ -12,7 +12,7 @@ Each milestone is tracked as a GitHub milestone with issues. Dates are not promi
 - [x] `tune()` with precision candidates (fp32, fp16, bf16 autocast), v0.0.2
 - [x] Correctness gate: finite outputs, first-step loss match, training-progress check that catches silent stalls, v0.0.2
 - [x] Report that lists every candidate, the winner, failures and why, v0.0.2
-- [ ] Batch-size sweep with out-of-memory handling
+- [x] Batch-size sweep with out-of-memory handling
 
 ## v0.3 - more knobs
 - [ ] Fused attention (`scaled_dot_product_attention`) detection and swap suggestions

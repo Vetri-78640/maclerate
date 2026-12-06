@@ -7,7 +7,7 @@
 
 `maclerate` trains your model for a few dozen steps under different precisions, times each one, and keeps a faster configuration only if it passes a correctness gate: finite losses, the same first-step loss as fp32, and the same training progress as fp32. If nothing is clearly faster and correct, it tells you to stay with fp32.
 
-> **Status: early alpha (v0.0.2).** Precision tuning and the correctness gate work and are tested. Batch size, attention and `torch.compile` tuning are on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
+> **Status: early alpha.** Precision tuning, the correctness gate and the batch-size sweep work and are tested. Attention and `torch.compile` tuning are on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
 
 ## Why this exists
 
@@ -91,6 +91,34 @@ A passing candidate is recommended only if it is also at least 1.10x faster than
 
 **What the gate does not check:** your validation accuracy. It watches the training loss. Evaluate your own metric before adopting a configuration.
 
+## Batch-size sweep
+
+```python
+from maclerate import sweep_batch_size
+
+print(sweep_batch_size(model, loss_fn, make_batch))   # make_batch(n) returns a batch of n samples
+```
+
+```
+maclerate batch sweep on mps
+   size  status   ms/step   samples/s   mem MB
+      8      ok       1.7       4,840        1
+     16      ok       1.9       8,328        1
+     32      ok       1.9      16,612        1
+     64      ok       1.9      32,882        1
+    128      ok       2.0      64,622        1
+    256      ok       1.7     147,519        2
+    512      ok       1.9     270,715        3
+   1024      ok       2.7     377,257        4
+   2048      ok       2.4     860,353        2
+   4096      ok       3.6   1,142,299        2
+recommended: 4096 (within 5% of the best throughput)
+warning: no size ran out of memory; larger sizes were not tried
+warning: a different batch size changes the optimisation: re-check your learning rate and validation metric
+```
+
+It times training steps at growing batch sizes until one runs out of memory, then recommends the **smallest size within 5% of the best throughput**, since bigger batches that gain almost nothing only cost memory. Out-of-memory errors are caught and reported; any other error is raised. Note that this model is tiny and its steps take 2 to 3 ms, so the numbers are noisy: the same sweep gave 1.77 and 1.14 million samples per second at size 4096 in two runs. A different batch size also changes the optimisation, so unlike a precision change it cannot be checked by comparing loss curves; re-check your learning rate and validation metric.
+
 ## Measurement tools
 
 ```bash
@@ -113,7 +141,7 @@ If your Mac or model behaves differently, that is useful: please [share a result
 
 | version | goal | tracking |
 |---|---|---|
-| v0.0.2 (now) | precision tuning, correctness gate, report | issues #6, #7, #8, #10 |
+| done | precision tuning, correctness gate, report, batch-size sweep | issues #6, #7, #8, #9, #10 |
 | v0.1 | repeated measurements, community results table | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
 | v0.2 | batch-size sweep with out-of-memory handling | [milestone](https://github.com/Vetri-78640/maclerate/milestone/2) |
 | v0.3 | fused attention and `torch.compile` probe | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |
