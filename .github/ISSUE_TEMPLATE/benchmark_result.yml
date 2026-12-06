@@ -1,0 +1,12 @@
+name: Benchmark result from my Mac
+description: Share maclerate bench output without opening a pull request
+labels: [benchmark-result]
+body:
+  - type: textarea
+    id: result
+    attributes: {label: Output of `maclerate bench --json`, render: json}
+    validations: {required: true}
+  - type: dropdown
+    id: idle
+    attributes: {label: Was the machine otherwise idle?, options: ["Yes", "No, other apps were running", "Not sure"]}
+    validations: {required: true}

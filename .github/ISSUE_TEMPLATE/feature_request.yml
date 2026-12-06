@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: What problem does this solve?, description: A real situation, ideally with a model or workload.}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: What do you suggest?}
+  - type: textarea
+    id: check
+    attributes: {label: How would we know the result is still correct?, description: "maclerate only accepts speedups that keep results intact."}

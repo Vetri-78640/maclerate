@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maclerate"
+version = "0.0.1"
+description = "Measure and speed up PyTorch training and inference on Apple Silicon, with correctness checks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.20"]
+dev = ["pytest>=7", "ruff"]
+
+[project.scripts]
+maclerate = "maclerate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Vetri-78640/maclerate"
+Issues = "https://github.com/Vetri-78640/maclerate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["mps: needs an Apple GPU (not available on GitHub-hosted runners)"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
