@@ -1,5 +1,7 @@
 # maclerate
 
+[![CI](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml/badge.svg)](https://github.com/Vetri-78640/maclerate/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Measure and speed up PyTorch training and inference on Apple Silicon, and check that the speedup did not break the model.
 
 > **Status: early alpha (v0.0.1).** Today it reports your machine and measures matrix-multiply speed per precision. The tuner described below is on the [roadmap](docs/ROADMAP.md) and tracked in [issues](https://github.com/Vetri-78640/maclerate/issues). Nothing here is a finished speedup tool yet, and this README only claims what exists.
