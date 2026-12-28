@@ -6,6 +6,6 @@ authors:
   - alias: "Vetri-78640"
 repository-code: "https://github.com/Vetri-78640/maclerate"
 license: MIT
-version: 0.0.3
+version: 0.0.4
 date-released: 2026-12-28
 keywords: [apple-silicon, pytorch, mps, benchmarking, mixed-precision, correctness]
