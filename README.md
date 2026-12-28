@@ -7,7 +7,7 @@
 
 `maclerate` trains your model for a few dozen steps under different precisions, times each one, and keeps a faster configuration only if it passes a correctness gate: finite losses, the same first-step loss as fp32, and the same training progress as fp32. If nothing is clearly faster and correct, it tells you to stay with fp32.
 
-> **Status: early alpha.** Precision tuning, the correctness gate and the batch-size sweep work and are tested. Attention and `torch.compile` tuning are on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
+> **Status: early alpha.** Precision tuning, the correctness gate, the batch-size sweep and the `torch.compile` probe work and are tested. Attention tuning is on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
 
 ## Why this exists
 
@@ -119,6 +119,23 @@ warning: a different batch size changes the optimisation: re-check your learning
 
 It times training steps at growing batch sizes until one runs out of memory, then recommends the **smallest size within 5% of the best throughput**, since bigger batches that gain almost nothing only cost memory. Out-of-memory errors are caught and reported; any other error is raised. Note that this model is tiny and its steps take 2 to 3 ms, so the numbers are noisy: the same sweep gave 1.77 and 1.14 million samples per second at size 4096 in two runs. A different batch size also changes the optimisation, so unlike a precision change it cannot be checked by comparing loss curves; re-check your learning rate and validation metric.
 
+## Is torch.compile safe here?
+
+```python
+print(tune(model, loss_fn, batches, precisions=("fp32",), try_compile=True))
+```
+
+For a small CNN on an M3 Pro with torch 2.10 ([example](examples/04_torch_compile.py)):
+
+```
+precision     status      ms/step  speedup  notes
+fp32          ok              3.1    1.00x  
+fp32+compile  rejected          -        -  compiled gradient of 3.bias is wrong: norm 1.399 instead of 0.1749 (1 of 6 parameters differ)
+best: fp32 (no passing candidate was at least 1.10x faster)
+```
+
+The compiled model raised no error and returned the right loss, but one gradient was 8 times too large. With torch 2.16 the same model is correct. The compiled model becomes a candidate only if its loss and every gradient match the normal model on the first batch; otherwise the report says why, including the error text when compiling fails. It is off by default because compiling takes extra time. `probe_compile(model, loss_fn, batch)` runs the check alone. Both call `torch.compiler.reset()`, so functions you compiled earlier are compiled again on their next call.
+
 ## Measurement tools
 
 ```bash
@@ -134,7 +151,17 @@ Measured on one Apple M3 Pro (18 GB), torch 2.10. Small synthetic models, so tre
 
 - Half-precision autocast gave **no speedup** on four small model types (MLP, CNN, transformer, LSTM): median 0.76x to 1.06x against fp32. The raw matrix-multiply gain of fp16 over fp32 on this chip is only about 10 percent.
 - fp16 stalled silently when the loss scale was small. bf16 did not.
-- `torch.compile` failed to compile a small transformer on this setup (an Inductor error), so it is not offered as a candidate yet.
+- `torch.compile` in fp32 (3 seeds per model, median speedup, [raw numbers](experiments/)):
+
+  | model | torch 2.10 | torch 2.16 |
+  |---|---|---|
+  | MLP | 0.99x | 0.96x |
+  | CNN | rejected, wrong gradient | 0.93x |
+  | CNN with batch norm | 0.77x | 1.02x |
+  | transformer | 1.25x | 1.07x |
+  | LSTM | nothing to compile | 1.00x |
+
+  An earlier Inductor compile error on a small transformer (issue #12) did not come back in the variants tried here.
 
 On an idle M3 Pro, `maclerate bench` gives fp32 4.1, fp16 4.6 and bf16 4.6 TFLOPS (5 runs, spread under 2 percent).
 
@@ -144,10 +171,10 @@ If your Mac or model behaves differently, that is useful: please [share a result
 
 | version | goal | tracking |
 |---|---|---|
-| done | precision tuning, correctness gate, report, batch-size sweep | issues #6, #7, #8, #9, #10 |
+| done | precision tuning, correctness gate, report, batch-size sweep, `torch.compile` probe | issues #6, #7, #8, #9, #10, #12 |
 | v0.1 | community results table (repeated measurements are done) | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
 | v0.2 | batch-size sweep with out-of-memory handling | [milestone](https://github.com/Vetri-78640/maclerate/milestone/2) |
-| v0.3 | fused attention and `torch.compile` probe | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |
+| v0.3 | fused attention | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |
 | v0.4 | sustained versus burst throughput, memory pressure | [milestone](https://github.com/Vetri-78640/maclerate/milestone/4) |
 | v0.5 | hints about when MLX would be faster, case studies | [milestone](https://github.com/Vetri-78640/maclerate/milestone/5) |
 
@@ -161,6 +188,7 @@ The easiest first contribution takes two minutes: run `maclerate bench --json` o
 - GitHub-hosted macOS runners have no GPU, so CI runs on the CPU; tests that need an Apple GPU skip themselves there and are run locally.
 - Timing noise on a laptop depends on load: about 1 percent on an idle M3 Pro, but 15 percent or more with other work running (`maclerate bench` reports median, min and max for this reason; `tune` and the batch sweep do not repeat runs yet). Close other apps before measuring.
 - Short runs can miss failures that appear late in training.
+- The `torch.compile` probe checks one batch in fp32. Other batch shapes, inference and compiled fp16 or bf16 are not checked.
 
 ## Citing
 

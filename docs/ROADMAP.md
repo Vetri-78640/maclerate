@@ -16,7 +16,7 @@ Each milestone is tracked as a GitHub milestone with issues. Dates are not promi
 
 ## v0.3 - more knobs
 - [ ] Fused attention (`scaled_dot_product_attention`) detection and swap suggestions
-- [ ] `torch.compile` probe: does it work on this torch and chip, and does it help
+- [x] `torch.compile` probe: does it work on this torch and chip, and does it help
 - [ ] Memory format and optimizer options
 
 ## v0.4 - laptop reality

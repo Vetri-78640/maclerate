@@ -1,0 +1,142 @@
+{
+ "chip": "Apple M3 Pro",
+ "torch": "2.10.0",
+ "device": "mps",
+ "rows": [
+  {
+   "model": "mlp",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 0.973,
+   "eager_ms": 1.73,
+   "compiled_ms": 1.77,
+   "note": "torch.compile took 0.9 s before the first step finished"
+  },
+  {
+   "model": "mlp",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.991,
+   "eager_ms": 1.74,
+   "compiled_ms": 1.75,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "mlp",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 0.995,
+   "eager_ms": 1.71,
+   "compiled_ms": 1.72,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn",
+   "seed": 0,
+   "status": "rejected",
+   "speedup": null,
+   "eager_ms": 2.98,
+   "compiled_ms": null,
+   "note": "compiled gradient of 3.bias is wrong: norm 1.032 instead of 0.1291 (1 of 6 parameters differ)"
+  },
+  {
+   "model": "cnn",
+   "seed": 1,
+   "status": "rejected",
+   "speedup": null,
+   "eager_ms": 2.93,
+   "compiled_ms": null,
+   "note": "compiled gradient of 3.bias is wrong: norm 0.4983 instead of 0.06229 (1 of 6 parameters differ)"
+  },
+  {
+   "model": "cnn",
+   "seed": 2,
+   "status": "rejected",
+   "speedup": null,
+   "eager_ms": 2.9,
+   "compiled_ms": null,
+   "note": "compiled gradient of 3.bias is wrong: norm 0.1212 instead of 0.01515 (1 of 6 parameters differ)"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 0.79,
+   "eager_ms": 2.32,
+   "compiled_ms": 2.93,
+   "note": "torch.compile took 1.1 s before the first step finished"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.771,
+   "eager_ms": 2.24,
+   "compiled_ms": 2.91,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 0.678,
+   "eager_ms": 2.21,
+   "compiled_ms": 3.26,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 1.212,
+   "eager_ms": 8.94,
+   "compiled_ms": 7.37,
+   "note": "torch.compile took 0.3 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 1.248,
+   "eager_ms": 9.36,
+   "compiled_ms": 7.5,
+   "note": "torch.compile took 0.3 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 1.354,
+   "eager_ms": 10.17,
+   "compiled_ms": 7.51,
+   "note": "torch.compile took 0.3 s before the first step finished"
+  },
+  {
+   "model": "lstm",
+   "seed": 0,
+   "status": "skipped",
+   "speedup": null,
+   "eager_ms": 3.0,
+   "compiled_ms": null,
+   "note": "torch.compile found nothing to compile in this model"
+  },
+  {
+   "model": "lstm",
+   "seed": 1,
+   "status": "skipped",
+   "speedup": null,
+   "eager_ms": 6.07,
+   "compiled_ms": null,
+   "note": "torch.compile found nothing to compile in this model"
+  },
+  {
+   "model": "lstm",
+   "seed": 2,
+   "status": "skipped",
+   "speedup": null,
+   "eager_ms": 6.25,
+   "compiled_ms": null,
+   "note": "torch.compile found nothing to compile in this model"
+  }
+ ]
+}

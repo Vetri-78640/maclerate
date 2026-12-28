@@ -1,0 +1,142 @@
+{
+ "chip": "Apple M3 Pro",
+ "torch": "2.16.0",
+ "device": "mps",
+ "rows": [
+  {
+   "model": "mlp",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 0.977,
+   "eager_ms": 0.94,
+   "compiled_ms": 0.96,
+   "note": "torch.compile took 2.0 s before the first step finished"
+  },
+  {
+   "model": "mlp",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.921,
+   "eager_ms": 0.81,
+   "compiled_ms": 0.88,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "mlp",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 0.959,
+   "eager_ms": 0.87,
+   "compiled_ms": 0.9,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 0.927,
+   "eager_ms": 1.17,
+   "compiled_ms": 1.26,
+   "note": "torch.compile took 1.1 s before the first step finished"
+  },
+  {
+   "model": "cnn",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.949,
+   "eager_ms": 1.16,
+   "compiled_ms": 1.23,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 0.929,
+   "eager_ms": 1.17,
+   "compiled_ms": 1.26,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 1.019,
+   "eager_ms": 0.91,
+   "compiled_ms": 0.89,
+   "note": "torch.compile took 1.0 s before the first step finished"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.855,
+   "eager_ms": 0.83,
+   "compiled_ms": 0.97,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "cnn_bn",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 1.025,
+   "eager_ms": 0.93,
+   "compiled_ms": 0.9,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 1.069,
+   "eager_ms": 3.91,
+   "compiled_ms": 3.66,
+   "note": "torch.compile took 2.7 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 1.045,
+   "eager_ms": 3.44,
+   "compiled_ms": 3.29,
+   "note": "torch.compile took 0.2 s before the first step finished"
+  },
+  {
+   "model": "transformer",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 1.308,
+   "eager_ms": 4.03,
+   "compiled_ms": 3.08,
+   "note": "torch.compile took 0.2 s before the first step finished"
+  },
+  {
+   "model": "lstm",
+   "seed": 0,
+   "status": "ok",
+   "speedup": 1.014,
+   "eager_ms": 1.14,
+   "compiled_ms": 1.13,
+   "note": "torch.compile took 0.3 s before the first step finished"
+  },
+  {
+   "model": "lstm",
+   "seed": 1,
+   "status": "ok",
+   "speedup": 0.983,
+   "eager_ms": 1.22,
+   "compiled_ms": 1.24,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  },
+  {
+   "model": "lstm",
+   "seed": 2,
+   "status": "ok",
+   "speedup": 1.001,
+   "eager_ms": 1.14,
+   "compiled_ms": 1.14,
+   "note": "torch.compile took 0.1 s before the first step finished"
+  }
+ ]
+}

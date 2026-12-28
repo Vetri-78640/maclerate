@@ -9,15 +9,17 @@ from dataclasses import dataclass, field
 import torch
 
 from .bench import _device, _sync
+from .compile_probe import probe_compile
 from .gate import Gate, check
 
 AUTOCAST = {"fp32": None, "fp16": torch.float16, "bf16": torch.bfloat16}
+COMPILED = "fp32+compile"
 
 
 @dataclass
 class Candidate:
     precision: str
-    status: str = "pending"          # "ok", "rejected" (failed the gate) or "failed" (raised an error)
+    status: str = "pending"          # "ok", "rejected" (wrong result), "failed" (raised an error) or "skipped"
     step_ms: float | None = None     # median ms per training step, warm-up excluded
     speedup: float | None = None     # baseline step time divided by this step time
     losses: list = field(default_factory=list)
@@ -53,12 +55,13 @@ class TuneReport:
         }
 
     def __str__(self):
+        w = max(10, max(len(c.precision) for c in self.candidates) + 2)
         rows = [f"maclerate tune on {self.device}, {self.steps} training steps per candidate",
-                f"{'precision':<10}{'status':<10}{'ms/step':>9}{'speedup':>9}  notes"]
+                f"{'precision':<{w}}{'status':<10}{'ms/step':>9}{'speedup':>9}  notes"]
         for c in self.candidates:
             ms = f"{c.step_ms:.1f}" if c.step_ms else "-"
             sp = f"{c.speedup:.2f}x" if c.speedup else "-"
-            rows.append(f"{c.precision:<10}{c.status:<10}{ms:>9}{sp:>9}  {'; '.join(c.reasons)}")
+            rows.append(f"{c.precision:<{w}}{c.status:<10}{ms:>9}{sp:>9}  {'; '.join(c.reasons)}")
         if self.best is self.baseline:
             rows.append(f"best: fp32 (no passing candidate was at least {self.min_speedup:.2f}x faster)")
         else:
@@ -83,14 +86,15 @@ def _train(model, init_state, loss_fn, batches, make_opt, precision, steps, warm
     m.train()
     opt = make_opt(m.parameters())
     torch.manual_seed(seed)
-    dtype = AUTOCAST[precision]
+    call = torch.compile(m) if precision == COMPILED else m
+    dtype = None if precision == COMPILED else AUTOCAST[precision]
     losses, times = [], []
     for i in range(steps):
         batch = batches[i % len(batches)]
         _sync(device)
         t0 = time.perf_counter()
         with torch.autocast(device_type=device, dtype=dtype, enabled=dtype is not None):
-            loss = loss_fn(m, batch)
+            loss = loss_fn(call, batch)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -103,7 +107,7 @@ def _train(model, init_state, loss_fn, batches, make_opt, precision, steps, warm
 
 
 def tune(model, loss_fn, batches, *, precisions=("fp32", "fp16", "bf16"), steps=40, warmup=5,
-         optimizer_fn=None, device=None, seed=0, gate=None, min_speedup=1.10):
+         optimizer_fn=None, device=None, seed=0, gate=None, min_speedup=1.10, try_compile=False):
     """Train `steps` steps under each precision from identical weights and data, then return a TuneReport.
 
     model: an nn.Module (it is copied, never modified).
@@ -111,6 +115,8 @@ def tune(model, loss_fn, batches, *, precisions=("fp32", "fp16", "bf16"), steps=
     batches: a list of batches (tensors, tuples, lists or dicts); they are cycled.
     precisions: which autocast precisions to try. "fp32" must come first, it is the reference.
     min_speedup: a candidate is only recommended if it passes the gate and is at least this much faster than fp32.
+    try_compile: also try torch.compile in fp32. It becomes a candidate only if probe_compile() finds that the compiled
+        model has the same loss and gradients; otherwise the report says why not.
     """
     if not precisions or precisions[0] != "fp32":
         raise ValueError('precisions must start with "fp32": it is the baseline every candidate is judged against')
@@ -123,7 +129,18 @@ def tune(model, loss_fn, batches, *, precisions=("fp32", "fp16", "bf16"), steps=
     init_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
     cands = [Candidate(p) for p in precisions]
+    notes = []
+    if try_compile:
+        probe = probe_compile(model, loss_fn, batches[0], device=device, seed=seed)
+        c = Candidate(COMPILED)
+        if probe.ok:
+            notes = probe.warnings + [f"torch.compile took {probe.first_step_s:.1f} s before the first step finished"]
+        else:
+            c.status, c.reasons = ("rejected" if probe.status == "wrong" else probe.status), [probe.reason]
+        cands.append(c)
     for c in cands:
+        if c.status != "pending":
+            continue
         try:
             c.losses, c.step_ms = _train(
                 model, init_state, loss_fn, batches, make_opt, c.precision, steps, warmup, device, seed)
@@ -135,9 +152,9 @@ def tune(model, loss_fn, batches, *, precisions=("fp32", "fp16", "bf16"), steps=
     base.status = "ok"
     base.speedup = 1.0
     for c in cands[1:]:
-        if c.status == "failed":
+        if c.status != "pending":
             continue
         passed, reasons = check(base.losses, c.losses, gate)
         c.status, c.reasons = ("ok", []) if passed else ("rejected", reasons)
         c.speedup = base.step_ms / c.step_ms
-    return TuneReport(device, steps, cands, list(gate.warnings), min_speedup)
+    return TuneReport(device, steps, cands, list(gate.warnings) + notes, min_speedup)

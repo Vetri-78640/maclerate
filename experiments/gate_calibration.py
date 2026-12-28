@@ -63,21 +63,22 @@ def lstm(seed):
     return Net(), (lambda mm, b: ((mm(b[0]) - b[1]) ** 2).mean()), [(x, x[:, :5].sum((1, 2)).unsqueeze(1))]
 
 
-rows = []
-for name, build in [("mlp", mlp), ("cnn", cnn), ("transformer", transformer), ("lstm", lstm)]:
-    for seed in range(4):
-        model, loss_fn, batches = build(seed)
-        r = tune(model, loss_fn, batches, steps=40, warmup=5)
-        b = r.baseline.losses
-        for c in r.candidates[1:]:
-            if c.status == "failed":
-                rows.append({"model": name, "seed": seed, "precision": c.precision, "failed": c.reasons[0]}); continue
-            pb = b[0] - sum(b[-5:]) / 5; pc = c.losses[0] - sum(c.losses[-5:]) / 5
-            rows.append({"model": name, "seed": seed, "precision": c.precision, "progress_ratio": round(pc / pb, 4), "speedup": round(c.speedup, 3),
-                         "status": c.status})
-        print(name, seed, flush=True)
-json.dump(rows, open("experiments/gate_calibration.json", "w"), indent=1)
-for p in ("fp16", "bf16"):
-    for name in ("mlp", "cnn", "transformer", "lstm"):
-        v = [r["progress_ratio"] for r in rows if r["model"] == name and r["precision"] == p and "progress_ratio" in r]
-        print(f"{p} {name:12s} progress ratio: min {min(v):.3f} median {sorted(v)[len(v)//2]:.3f} max {max(v):.3f} (n={len(v)})")
+if __name__ == "__main__":
+    rows = []
+    for name, build in [("mlp", mlp), ("cnn", cnn), ("transformer", transformer), ("lstm", lstm)]:
+        for seed in range(4):
+            model, loss_fn, batches = build(seed)
+            r = tune(model, loss_fn, batches, steps=40, warmup=5)
+            b = r.baseline.losses
+            for c in r.candidates[1:]:
+                if c.status == "failed":
+                    rows.append({"model": name, "seed": seed, "precision": c.precision, "failed": c.reasons[0]}); continue
+                pb = b[0] - sum(b[-5:]) / 5; pc = c.losses[0] - sum(c.losses[-5:]) / 5
+                rows.append({"model": name, "seed": seed, "precision": c.precision, "progress_ratio": round(pc / pb, 4), "speedup": round(c.speedup, 3),
+                             "status": c.status})
+            print(name, seed, flush=True)
+    json.dump(rows, open("experiments/gate_calibration.json", "w"), indent=1)
+    for p in ("fp16", "bf16"):
+        for name in ("mlp", "cnn", "transformer", "lstm"):
+            v = [r["progress_ratio"] for r in rows if r["model"] == name and r["precision"] == p and "progress_ratio" in r]
+            print(f"{p} {name:12s} progress ratio: min {min(v):.3f} median {sorted(v)[len(v)//2]:.3f} max {max(v):.3f} (n={len(v)})")

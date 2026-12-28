@@ -14,7 +14,20 @@ A passing candidate is only *recommended* if it is also at least `min_speedup` (
 
 All thresholds are arguments (`Gate(...)`, `tune(..., min_speedup=...)`).
 
-## evidence for the defaults
+## torch.compile needs a stricter check
+
+The three checks above read the loss curve. That is not enough for a compiled model: with torch 2.10 on an M3 Pro, a compiled CNN had exactly the right first loss and passed the progress check while the gradient of one bias was 8 times too large. AdamW rescales each gradient, so the curve hardly changed.
+
+`probe_compile` therefore compares one training step directly, before `tune(..., try_compile=True)` accepts the compiled model:
+
+| check | default |
+|---|---|
+| something was compiled at all | - |
+| relative difference of the loss | 0.1% |
+| relative difference of each parameter's gradient (norm of the difference) | 1% |
+
+Healthy compiled fp32 models differed by less than 0.0001% (MLP and transformer, 3 seeds each). A model with dropout draws other random numbers when compiled, so it is compared in eval mode and the report says so. Batch norm's running statistics are not compared.
+
 
 `experiments/gate_calibration.py` trains four model types (an MLP, a small CNN, a small transformer, an LSTM), 4 seeds each, 40 steps, on an Apple M3 Pro (18 GB), torch 2.10. For healthy runs the progress ratio of a half-precision candidate against fp32 was:
 
@@ -31,6 +44,7 @@ Speed in the same experiment: half precision was **not** faster than fp32 on the
 
 ## limits
 
+- For fp16 and bf16 it reads only losses, so a wrongly scaled gradient hidden by AdamW could pass.
 - It checks the **training loss**, not your validation metric. A configuration can follow the loss and still differ in final accuracy. Run your own evaluation before adopting a configuration.
 - The default run is 40 steps. Slow failures that appear later in training can be missed; increase `steps` for long-horizon models.
 - The calibration uses four small synthetic tasks on one chip. It supports the defaults for those cases, not for every model. Please open an issue if the gate wrongly rejects or accepts your model.
