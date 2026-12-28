@@ -38,7 +38,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-markers = ["mps: needs an Apple GPU (not available on GitHub-hosted runners)"]
+markers = ["mps: needs an Apple GPU"]
 
 [tool.ruff]
 line-length = 120

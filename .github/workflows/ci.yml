@@ -4,7 +4,7 @@ on:
   pull_request:
 jobs:
   test:
-    runs-on: macos-latest   # Apple Silicon image; hosted runners have no GPU access, so MPS tests skip themselves
+    runs-on: macos-latest   # Apple Silicon image with a virtual GPU; also run the MPS tests on a real Mac
     strategy:
       matrix: {python-version: ["3.10", "3.12"]}
     steps:

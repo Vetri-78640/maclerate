@@ -13,7 +13,7 @@ Thank you for helping. Small contributions count.
 
 - Open an issue first for anything larger than a bug fix, so we agree on the design.
 - Set up: `pip install -e ".[dev]"`, then `pytest`. Run `ruff check .` before pushing.
-- Tests that need an Apple GPU carry `@pytest.mark.mps` and skip themselves where no GPU exists. CI has no GPU, so say in your pull request which Mac and chip you tested on.
+- Tests that need an Apple GPU carry `@pytest.mark.mps` and skip themselves where no GPU exists. CI only has a virtual GPU whose results can differ from a real Mac, so say in your pull request which Mac and chip you tested on.
 - **The rule that matters:** a change that makes something faster must also show that results are unchanged within a stated tolerance. A speedup without a correctness check will not be merged.
 - Report numbers with the chip, memory, torch version and how many repeats. Say so when a number is a single run.
 - Keep pull requests small and focused. Write plain commit messages.

@@ -185,10 +185,10 @@ The easiest first contribution takes two minutes: run `maclerate bench --json` o
 ## Limits
 
 - Developed and measured on one machine. Other chips and CUDA are untested.
-- GitHub-hosted macOS runners have no GPU, so CI runs on the CPU; tests that need an Apple GPU skip themselves there and are run locally.
+- CI runs on GitHub's virtual Apple GPU, which is not a real Mac: with torch 2.16 a plain `nn.Linear` there differs from the CPU by up to 0.25. GPU tests are therefore also run on a real M3 Pro.
 - Timing noise on a laptop depends on load: about 1 percent on an idle M3 Pro, but 15 percent or more with other work running (`maclerate bench` reports median, min and max for this reason; `tune` and the batch sweep do not repeat runs yet). Close other apps before measuring.
 - Short runs can miss failures that appear late in training.
-- The `torch.compile` probe checks one batch in fp32. Other batch shapes, inference and compiled fp16 or bf16 are not checked.
+- The `torch.compile` probe checks one batch in fp32. Other batch shapes, inference and compiled fp16 or bf16 are not checked. The normal model is the reference: a mismatch means the two differ, not which one is right.
 
 ## Citing
 

@@ -1,3 +1,5 @@
+import copy
+
 import pytest
 import torch
 import torch.nn as nn
@@ -123,6 +125,12 @@ def test_probe_agrees_with_the_cpu_on_conv_bias_gradients():
 @pytest.mark.mps
 @needs_mps
 def test_dropout_is_compared_in_eval_mode_on_mps():
-    model, loss_fn, batch = _toy()
-    probe = probe_compile(nn.Sequential(model[0], nn.Dropout(0.3), model[2]), loss_fn, batch, device="mps")
-    assert probe.ok and "eval mode" in probe.warnings[0]
+    """The normal model is the reference, and it can be wrong itself: on GitHub's virtual GPU a plain Linear layer
+    differs from the CPU. The probe must then report a mismatch."""
+    net, loss_fn, batch = _toy()
+    model = nn.Sequential(net[0], nn.Dropout(0.3), net[2]).eval()
+    on_cpu = loss_fn(model, batch).item()
+    on_gpu = loss_fn(copy.deepcopy(model).to("mps"), [t.to("mps") for t in batch]).item()
+    probe = probe_compile(model, loss_fn, batch, device="mps")
+    assert "eval mode" in probe.warnings[0]
+    assert probe.status == ("ok" if on_gpu == pytest.approx(on_cpu, rel=1e-3) else "wrong"), probe.reason
