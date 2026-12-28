@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maclerate"
-version = "0.0.2"
+version = "0.0.3"
 description = "Measure and speed up PyTorch training and inference on Apple Silicon, with correctness checks."
 readme = "README.md"
 keywords = ["apple silicon", "pytorch", "mps", "metal", "mixed precision", "autocast", "benchmark", "autotune", "mlx"]
