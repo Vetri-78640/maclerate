@@ -1,0 +1,24 @@
+{"id": "published/134580_batchnorm_channels_last", "wrong": true, "rel_err": 1.4104317045752859, "confirmed": true}
+{"id": "published/175188_tanh_grad_permuted", "wrong": true, "rel_err": 0.44128385625705585, "confirmed": true}
+{"id": "published/175189_batchnorm_grad_channels_last", "wrong": true, "rel_err": 3.481950464993833, "confirmed": true}
+{"id": "published/180744_lstm_dropout_in_eval", "wrong": true, "rel_err": 0.23336427282745878, "confirmed": true}
+{"id": "published/183825_layernorm_backward", "wrong": true, "rel_err": 2.333994938655436, "confirmed": true}
+{"id": "published/188335_grouped_conv_tall", "wrong": true, "rel_err": 0.9930181480354832, "confirmed": true}
+{"id": "published/190056_lstm_dropout_backward", "wrong": true, "rel_err": 6.124595809862635, "confirmed": true}
+{"id": "published/163327_scatter_add_offset", "wrong": true, "rel_err": 1.0, "confirmed": true}
+{"id": "pattern/batchnorm2d_channels_last/small/fp32", "out_err": 1.4174010149849556, "grad_err": 1.0, "worst": "grad 1.weight", "ratio": 0.0, "input_grad": false, "confirmed": true}
+{"id": "pattern/batchnorm2d_channels_last/large/fp32", "out_err": 1.416626683869798, "grad_err": 2.245928297960624, "worst": "grad 1.weight", "ratio": 1.3574133332558442, "input_grad": true, "confirmed": true}
+{"id": "pattern/layernorm_permuted/small/fp32", "out_err": 5.533340569885082e-08, "grad_err": 1.0, "worst": "grad w", "ratio": 0.0, "input_grad": false, "confirmed": true}
+{"id": "pattern/layernorm_permuted/large/fp32", "out_err": 5.61929414588644e-08, "grad_err": 1.0, "worst": "grad w", "ratio": 0.0, "input_grad": false, "confirmed": true}
+{"id": "pattern/gpt_block_fused/small/fp32", "out_err": 6.815547527758229e-08, "grad_err": 1.2665182511570783, "worst": "grad n1.weight", "ratio": 0.9373846495435576, "input_grad": false, "confirmed": true}
+{"id": "pattern/gpt_block_fused/large/fp32", "out_err": 6.363387990958749e-08, "grad_err": 0.9981549819438656, "worst": "grad n1.weight", "ratio": 0.013970768451062748, "input_grad": false, "confirmed": true}
+{"id": "pattern/gpt_block_manual/small/fp32", "out_err": 6.85133749465094e-08, "grad_err": 1.1721894388636906, "worst": "grad n1.bias", "ratio": 0.5199536221256814, "input_grad": false, "confirmed": true}
+{"id": "pattern/gpt_block_manual/large/fp32", "out_err": 6.344743447421371e-08, "grad_err": 1.06334979856902, "worst": "grad n1.weight", "ratio": 0.26206880169350333, "input_grad": false, "confirmed": true}
+{"id": "pattern/vit_block/small/fp32", "out_err": 6.597782285077472e-08, "grad_err": 1.0204040320620311, "worst": "grad n1.weight", "ratio": 0.22691674604050527, "input_grad": false, "confirmed": true}
+{"id": "pattern/vit_block/large/fp32", "out_err": 6.268317365398986e-08, "grad_err": 1.0150071932650178, "worst": "grad n1.bias", "ratio": 0.05306852213039113, "input_grad": false, "confirmed": true}
+{"id": "pattern/swiglu_block/small/fp32", "out_err": 5.5486873561323654e-08, "grad_err": 1.120140003151775, "worst": "grad n1.weight", "ratio": 0.22556610486563314, "input_grad": false, "confirmed": true}
+{"id": "pattern/swiglu_block/large/fp32", "out_err": 5.001243817466529e-08, "grad_err": 0.9968403334799418, "worst": "grad n1.weight", "ratio": 0.026200201900442407, "input_grad": false, "confirmed": true}
+{"id": "pattern/encoder_layer/small/fp32", "out_err": 5.640235964107025e-08, "grad_err": 1.4079377704535294, "worst": "grad norm1.weight", "ratio": 0.9766477548690634, "input_grad": false, "confirmed": true}
+{"id": "pattern/encoder_layer/large/fp32", "out_err": 5.2399265651210735e-08, "grad_err": 1.066437543115001, "worst": "grad norm1.weight", "ratio": 0.21997781675893582, "input_grad": false, "confirmed": true}
+{"id": "pattern/activations_permuted/small/fp32", "out_err": 0.5399552281286571, "grad_err": 0.3047207862582964, "worst": "grad w", "ratio": 0.6952792137417035, "input_grad": false, "confirmed": true}
+{"id": "pattern/activations_permuted/large/fp32", "out_err": 0.571495947393947, "grad_err": 1.0691462235631692, "worst": "grad w", "ratio": 2.0691462235631692, "input_grad": true, "confirmed": true}

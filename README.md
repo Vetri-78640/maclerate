@@ -163,6 +163,16 @@ Measured on one Apple M3 Pro (18 GB), torch 2.10. Small synthetic models, so tre
 
   An earlier Inductor compile error on a small transformer (issue #12) did not come back in the variants tried here.
 
+- **Old torch versions can train wrongly without an error** ([study](experiments/mps_correctness/), 63 layer patterns on nine torch versions). On this Mac, the five versions tested from 2.4 to 2.12 compute wrong LayerNorm gradients when the layer's input needs no gradient, for example a new head on a frozen model. Compiled CNNs get wrong gradients on 2.8 and 2.10. torch 2.16 passed every pattern. Test accuracy on 2.10 over 5 seeds, with SGD:
+
+  | model | with the fault | fault avoided |
+  |---|---|---|
+  | tabular MLP that starts with LayerNorm | 75.4% | 80.5% |
+  | new LayerNorm and head on a frozen body | 20.0% (chance) | 82.3% |
+  | compiled CNN | 10.0% (chance) | 86.4% |
+
+  With AdamW the same three lost 9.6, 1.9 and 0.4 points. Use torch 2.16, or on an older version call `x.requires_grad_()` on the input of the LayerNorm and do not compile CNNs. The LayerNorm fault was reported as [pytorch #183825](https://github.com/pytorch/pytorch/issues/183825).
+
 On an idle M3 Pro, `maclerate bench` gives fp32 4.1, fp16 4.6 and bf16 4.6 TFLOPS (5 runs, spread under 2 percent).
 
 If your Mac or model behaves differently, that is useful: please [share a result](CONTRIBUTING.md).

@@ -1,0 +1,531 @@
+{"id": "env", "torch": "2.4.1", "macos": "27.3", "chip": "Apple M3 Pro"}
+{"id": "published/118115_addcdiv_noncontiguous", "wrong": false, "rel_err": 0.0}
+{"id": "published/118115_adamw_noncontiguous_weight", "wrong": false, "rel_err": 0.0}
+{"id": "published/123178_activation_then_sum_1d", "wrong": false, "rel_err": 1.378330645663845e-07}
+{"id": "published/131750_layernorm_on_slice", "wrong": false, "rel_err": 1.1214017241163387e-07}
+{"id": "published/134580_batchnorm_channels_last", "wrong": true, "rel_err": 1.4140643450362924}
+{"id": "published/161640_linear_noncontiguous", "wrong": false, "rel_err": 8.958948512776862e-08}
+{"id": "published/162730_linear_permuted_weight", "wrong": false, "rel_err": 1.050360452751467e-07}
+{"id": "published/170360_compile_broadcast_sum", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "published/175188_tanh_grad_permuted", "wrong": true, "rel_err": 0.5137651314932022}
+{"id": "published/175189_batchnorm_grad_channels_last", "wrong": true, "rel_err": 3.643898573450457}
+{"id": "published/180744_lstm_dropout_in_eval", "wrong": true, "rel_err": 0.23336427282745878}
+{"id": "published/180776_linear_repeated_3d", "wrong": false, "rel_err": 7.507998577918708e-08}
+{"id": "published/181133_attention_noncontiguous", "wrong": false, "rel_err": 1.1492698287306025e-07}
+{"id": "published/183825_layernorm_backward", "wrong": true, "rel_err": 0.9951690605416093}
+{"id": "published/188335_grouped_conv_tall", "wrong": true, "rel_err": 1.0021315956614858}
+{"id": "published/188438_linear_bias_dropped", "wrong": false, "rel_err": 4.616820545476919e-08}
+{"id": "published/190056_lstm_dropout_backward", "wrong": true, "rel_err": 0.37755404796517805}
+{"id": "published/190061_embedding_bag_scale_grad", "error": "NotImplementedError: The operator 'aten::_embedding_bag' is not currently implemented for the MPS device. If you want this op to be added in priority during the prototype phase of this feature, please comment on https://github.com/pytorch/pytorch/issues/77764. As a temporary fix, you can set the environment variable `PY"}
+{"id": "published/163327_scatter_add_offset", "wrong": true, "rel_err": 1.0}
+{"id": "published/195910_causal_mask_fp16", "wrong": false, "rel_err": 0.0}
+{"id": "published/196949_reflection_pad1d_backward", "wrong": false, "rel_err": 2.357982424526691e-08}
+{"id": "published/197114_conv3d_contiguous", "wrong": false, "rel_err": 4.7426410691716815e-07}
+{"id": "published/201455_compile_index_add", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "published/201764_interpolate_linear", "wrong": false, "rel_err": 0.0}
+{"id": "published/204359_lstm_after_lstm", "wrong": false, "rel_err": 9.045804955765478e-07}
+{"id": "published/206819_conv1d_long", "wrong": false, "rel_err": 0.0}
+{"id": "pattern/linear/small/fp32", "out_err": 6.614408532533558e-08, "grad_err": 4.8835600829064896e-08, "worst": "grad weight", "ratio": 1.0000000014723425, "input_grad": false}
+{"id": "pattern/linear/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear/large/fp32", "out_err": 7.685049203292076e-08, "grad_err": 4.063032258008635e-07, "worst": "grad weight", "ratio": 1.000000050401242, "input_grad": false}
+{"id": "pattern/linear/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_3d/small/fp32", "out_err": 1.432841291995428e-07, "grad_err": 1.986063341290486e-07, "worst": "grad input0", "ratio": 1.0000000009656285, "input_grad": true}
+{"id": "pattern/linear_3d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_3d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_3d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_3d/large/fp32", "out_err": 1.4496421399919832e-07, "grad_err": 8.360434377898812e-07, "worst": "grad weight", "ratio": 0.9999999903910556, "input_grad": false}
+{"id": "pattern/linear_3d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_3d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_3d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_input/small/fp32", "out_err": 5.409001306010248e-08, "grad_err": 5.704171073883326e-08, "worst": "grad input0", "ratio": 0.9999999918217777, "input_grad": true}
+{"id": "pattern/linear_transposed_input/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_transposed_input/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_input/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_input/large/fp32", "out_err": 7.266238247164489e-08, "grad_err": 3.995884603666634e-07, "worst": "grad w", "ratio": 1.0000000564065716, "input_grad": false}
+{"id": "pattern/linear_transposed_input/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_transposed_input/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_input/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_weight/small/fp32", "out_err": 5.64885434025139e-08, "grad_err": 6.766028738874309e-08, "worst": "grad input0", "ratio": 0.9999999932683058, "input_grad": true}
+{"id": "pattern/linear_transposed_weight/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_transposed_weight/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_weight/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_weight/large/fp32", "out_err": 7.393835693780626e-08, "grad_err": 4.063032258008635e-07, "worst": "grad w", "ratio": 1.000000050401242, "input_grad": false}
+{"id": "pattern/linear_transposed_weight/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/linear_transposed_weight/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/linear_transposed_weight/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mlp_batchnorm1d/small/fp32", "out_err": 8.021855417051039e-08, "grad_err": 8.758804328405955e-06, "worst": "grad 0.bias", "ratio": 648262673.7809912, "input_grad": false}
+{"id": "pattern/mlp_batchnorm1d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/mlp_batchnorm1d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mlp_batchnorm1d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mlp_batchnorm1d/large/fp32", "out_err": 8.46706134404997e-08, "grad_err": 4.381642593220422e-05, "worst": "grad 0.bias", "ratio": 531315080.9805289, "input_grad": false}
+{"id": "pattern/mlp_batchnorm1d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/mlp_batchnorm1d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mlp_batchnorm1d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv1d/small/fp32", "out_err": 9.199695305656367e-08, "grad_err": 9.878900491389337e-08, "worst": "grad 2.weight", "ratio": 1.0000000038411718, "input_grad": false}
+{"id": "pattern/conv1d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv1d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv1d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv1d/large/fp32", "out_err": 1.2972286559024886e-07, "grad_err": 1.9829531093632243e-07, "worst": "grad 2.weight", "ratio": 0.9999999833218093, "input_grad": false}
+{"id": "pattern/conv1d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv1d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv1d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d/small/fp32", "out_err": 1.7119364204456967e-07, "grad_err": 1.9680972778406223e-07, "worst": "grad 0.bias", "ratio": 1.0000000580744266, "input_grad": false}
+{"id": "pattern/conv2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d/large/fp32", "out_err": 1.7600762840868424e-07, "grad_err": 2.485993276273576e-07, "worst": "grad 0.bias", "ratio": 1.0000000661756363, "input_grad": false}
+{"id": "pattern/conv2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_strided_dilated/small/fp32", "out_err": 1.4909169919628728e-07, "grad_err": 1.520846391165481e-07, "worst": "grad input0", "ratio": 1.000000005637945, "input_grad": true}
+{"id": "pattern/conv2d_strided_dilated/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_strided_dilated/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_strided_dilated/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_strided_dilated/large/fp32", "out_err": 1.481970922576781e-07, "grad_err": 1.8499487350606511e-07, "worst": "grad 0.weight", "ratio": 1.000000004800763, "input_grad": false}
+{"id": "pattern/conv2d_strided_dilated/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_strided_dilated/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_strided_dilated/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_depthwise/small/fp32", "out_err": 1.0272615290729091e-07, "grad_err": 1.6583021051720262e-07, "worst": "grad 2.weight", "ratio": 1.0000000008298624, "input_grad": false}
+{"id": "pattern/conv2d_depthwise/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_depthwise/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_depthwise/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_depthwise/large/fp32", "out_err": 1.0061603870501382e-07, "grad_err": 2.463141145815493e-07, "worst": "grad 2.weight", "ratio": 1.0000000196957428, "input_grad": false}
+{"id": "pattern/conv2d_depthwise/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_depthwise/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_depthwise/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_channels_last/small/fp32", "out_err": 9.418799547079963e-08, "grad_err": 1.2042387581271066e-07, "worst": "grad b", "ratio": 1.0000000314983202, "input_grad": false}
+{"id": "pattern/conv2d_channels_last/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_channels_last/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_channels_last/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_channels_last/large/fp32", "out_err": 9.269345297298337e-08, "grad_err": 1.6612454133337765e-07, "worst": "grad w", "ratio": 0.9999999990638886, "input_grad": false}
+{"id": "pattern/conv2d_channels_last/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv2d_channels_last/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv2d_channels_last/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv3d/small/fp32", "out_err": 1.2293963878996145e-07, "grad_err": 4.874512129624198e-07, "worst": "grad weight", "ratio": 1.0000000171561612, "input_grad": false}
+{"id": "pattern/conv3d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv3d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv3d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv3d/large/fp32", "out_err": 1.255249727337617e-07, "grad_err": 1.554162725267535e-06, "worst": "grad weight", "ratio": 1.0000001525212139, "input_grad": false}
+{"id": "pattern/conv3d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv3d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv3d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_transpose2d/small/fp32", "out_err": 1.1537232621619715e-07, "grad_err": 1.5081784217929951e-07, "worst": "grad input0", "ratio": 0.9999999812385886, "input_grad": true}
+{"id": "pattern/conv_transpose2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_transpose2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_transpose2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_transpose2d/large/fp32", "out_err": 1.1721680466412207e-07, "grad_err": 1.7879822774344705e-07, "worst": "grad 2.weight", "ratio": 1.000000011662169, "input_grad": false}
+{"id": "pattern/conv_transpose2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_transpose2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_transpose2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_batchnorm/small/fp32", "out_err": 2.079722703160762e-07, "grad_err": 1.3220642385045303e-05, "worst": "grad 0.bias", "ratio": 303587283.0960142, "input_grad": false}
+{"id": "pattern/conv_batchnorm/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_batchnorm/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_batchnorm/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_batchnorm/large/fp32", "out_err": 2.0546915915758732e-07, "grad_err": 4.082710756328268e-05, "worst": "grad 0.bias", "ratio": 465323210.78389543, "input_grad": false}
+{"id": "pattern/conv_batchnorm/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_batchnorm/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_batchnorm/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/batchnorm2d_channels_last/small/fp32", "out_err": 1.4174010149849556, "grad_err": 1.386606961265222, "worst": "grad 1.bias", "ratio": 0.6415928766829554, "input_grad": false}
+{"id": "pattern/batchnorm2d_channels_last/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/batchnorm2d_channels_last/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/batchnorm2d_channels_last/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/batchnorm2d_channels_last/large/fp32", "out_err": 1.416626683869798, "grad_err": 2.245928297960624, "worst": "grad 1.weight", "ratio": 1.3574133332558442, "input_grad": true}
+{"id": "pattern/batchnorm2d_channels_last/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/batchnorm2d_channels_last/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/batchnorm2d_channels_last/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_groupnorm/small/fp32", "out_err": 2.275947523902757e-07, "grad_err": 2.4667654243437923e-07, "worst": "grad 0.bias", "ratio": 0.999999891158429, "input_grad": false}
+{"id": "pattern/conv_groupnorm/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_groupnorm/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_groupnorm/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_groupnorm/large/fp32", "out_err": 2.1238818575628014e-07, "grad_err": 2.5912597610421844e-07, "worst": "grad 0.bias", "ratio": 0.99999992962525, "input_grad": false}
+{"id": "pattern/conv_groupnorm/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/conv_groupnorm/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/conv_groupnorm/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/instancenorm2d/small/fp32", "out_err": 1.0841157827247828e-07, "grad_err": 2.2381692210671057e-05, "worst": "grad 0.bias", "ratio": 413733677.28262526, "input_grad": false}
+{"id": "pattern/instancenorm2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/instancenorm2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/instancenorm2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/instancenorm2d/large/fp32", "out_err": 1.0992131592640033e-07, "grad_err": 3.0038078705332876e-05, "worst": "grad 0.bias", "ratio": 585186327.1681765, "input_grad": false}
+{"id": "pattern/instancenorm2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/instancenorm2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/instancenorm2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/maxpool2d/small/fp32", "out_err": 1.5354137812460422e-07, "grad_err": 1.849094198580947e-07, "worst": "grad 0.bias", "ratio": 0.999999930679989, "input_grad": false}
+{"id": "pattern/maxpool2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/maxpool2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/maxpool2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/maxpool2d/large/fp32", "out_err": 1.474166178955384e-07, "grad_err": 2.0083681523584113e-07, "worst": "grad 0.bias", "ratio": 0.9999998473946571, "input_grad": false}
+{"id": "pattern/maxpool2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/maxpool2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/maxpool2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/avgpool2d/small/fp32", "out_err": 1.8540936698468937e-07, "grad_err": 1.5907527126504306e-07, "worst": "grad 0.bias", "ratio": 0.9999998811411613, "input_grad": false}
+{"id": "pattern/avgpool2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/avgpool2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/avgpool2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/avgpool2d/large/fp32", "out_err": 1.7074148845118227e-07, "grad_err": 3.118729225794345e-07, "worst": "grad 0.weight", "ratio": 1.0000000287408375, "input_grad": false}
+{"id": "pattern/avgpool2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/avgpool2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/avgpool2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_avgpool2d/small/fp32", "out_err": 1.255060881546577e-07, "grad_err": 1.1173206320461894e-07, "worst": "grad 3.weight", "ratio": 1.0000000132770726, "input_grad": false}
+{"id": "pattern/adaptive_avgpool2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/adaptive_avgpool2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_avgpool2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_avgpool2d/large/fp32", "out_err": 1.466601153497357e-07, "grad_err": 1.861654970204731e-07, "worst": "grad 0.weight", "ratio": 1.0000000072088486, "input_grad": false}
+{"id": "pattern/adaptive_avgpool2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/adaptive_avgpool2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_avgpool2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_maxpool2d/small/fp32", "out_err": 2.76638398867108e-07, "grad_err": 9.822060525662839e-08, "worst": "grad 3.weight", "ratio": 0.9999999850979753, "input_grad": false}
+{"id": "pattern/adaptive_maxpool2d/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/adaptive_maxpool2d/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_maxpool2d/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_maxpool2d/large/fp32", "out_err": 2.985063136462996e-07, "grad_err": 2.61908158572748e-07, "worst": "grad 0.bias", "ratio": 1.0000001877661404, "input_grad": false}
+{"id": "pattern/adaptive_maxpool2d/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/adaptive_maxpool2d/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/adaptive_maxpool2d/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_bilinear/small/fp32", "out_err": 1.6292760815882751e-07, "grad_err": 2.9523490980613295e-07, "worst": "grad 0.bias", "ratio": 1.0000000019953001, "input_grad": false}
+{"id": "pattern/upsample_bilinear/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/upsample_bilinear/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_bilinear/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_bilinear/large/fp32", "out_err": 1.6232374064554226e-07, "grad_err": 2.6862890709098965e-07, "worst": "grad 2.weight", "ratio": 0.9999999766179075, "input_grad": false}
+{"id": "pattern/upsample_bilinear/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/upsample_bilinear/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_bilinear/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_nearest/small/fp32", "out_err": 1.6649046944485584e-07, "grad_err": 3.0872557627985527e-07, "worst": "grad 0.bias", "ratio": 0.9999999213097687, "input_grad": false}
+{"id": "pattern/upsample_nearest/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/upsample_nearest/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_nearest/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_nearest/large/fp32", "out_err": 1.6493426590624854e-07, "grad_err": 2.493601901120667e-07, "worst": "grad 2.weight", "ratio": 0.9999999751244971, "input_grad": false}
+{"id": "pattern/upsample_nearest/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/upsample_nearest/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/upsample_nearest/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/pixel_shuffle/small/fp32", "out_err": 1.415260762504211e-07, "grad_err": 2.2374900345248972e-07, "worst": "grad 0.bias", "ratio": 1.0000000215848797, "input_grad": false}
+{"id": "pattern/pixel_shuffle/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/pixel_shuffle/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/pixel_shuffle/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/pixel_shuffle/large/fp32", "out_err": 1.421968069108179e-07, "grad_err": 2.679225280661487e-07, "worst": "grad 2.weight", "ratio": 0.9999999537356853, "input_grad": false}
+{"id": "pattern/pixel_shuffle/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/pixel_shuffle/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/pixel_shuffle/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/reflection_pad/small/fp32", "out_err": 1.5976377196558393e-07, "grad_err": 2.246160010228183e-07, "worst": "grad 1.bias", "ratio": 1.0000001553364848, "input_grad": false}
+{"id": "pattern/reflection_pad/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/reflection_pad/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/reflection_pad/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/reflection_pad/large/fp32", "out_err": 1.584649356509284e-07, "grad_err": 2.0732313643714748e-07, "worst": "grad 1.weight", "ratio": 0.9999999890498359, "input_grad": false}
+{"id": "pattern/reflection_pad/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/reflection_pad/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/reflection_pad/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/replication_pad/small/fp32", "out_err": 1.5961105436326058e-07, "grad_err": 2.246160010228183e-07, "worst": "grad 1.bias", "ratio": 1.0000001553364848, "input_grad": false}
+{"id": "pattern/replication_pad/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/replication_pad/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/replication_pad/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/replication_pad/large/fp32", "out_err": 1.5846839195229312e-07, "grad_err": 2.0564314051592972e-07, "worst": "grad 1.weight", "ratio": 1.0000000063156054, "input_grad": false}
+{"id": "pattern/replication_pad/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/replication_pad/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/replication_pad/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm/small/fp32", "out_err": 1.2550044676001213e-07, "grad_err": 2.2625832364555888e-07, "worst": "grad 0.weight", "ratio": 0.99999998431774, "input_grad": false}
+{"id": "pattern/layernorm/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/layernorm/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm/large/fp32", "out_err": 1.3274353554287776e-07, "grad_err": 8.568423810620707e-07, "worst": "grad 0.weight", "ratio": 1.0000000279329282, "input_grad": false}
+{"id": "pattern/layernorm/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/layernorm/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm_permuted/small/fp32", "out_err": 5.533340569885082e-08, "grad_err": 1.0, "worst": "grad w", "ratio": 0.0, "input_grad": false}
+{"id": "pattern/layernorm_permuted/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/layernorm_permuted/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm_permuted/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm_permuted/large/fp32", "out_err": 5.61929414588644e-08, "grad_err": 1.0344782946100015, "worst": "grad b", "ratio": 0.19894146667381093, "input_grad": false}
+{"id": "pattern/layernorm_permuted/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/layernorm_permuted/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/layernorm_permuted/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rmsnorm/small/fp32", "out_err": 1.1860400848806558e-07, "grad_err": 2.200044048416752e-07, "worst": "grad w", "ratio": 0.9999999992474762, "input_grad": false}
+{"id": "pattern/rmsnorm/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/rmsnorm/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rmsnorm/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rmsnorm/large/fp32", "out_err": 1.1688239932009848e-07, "grad_err": 9.330443244814874e-07, "worst": "grad w", "ratio": 0.9999999358281085, "input_grad": false}
+{"id": "pattern/rmsnorm/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/rmsnorm/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rmsnorm/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_mean/small/fp32", "out_err": 7.208320338082651e-08, "grad_err": 7.583562782592927e-08, "worst": "grad 2.weight", "ratio": 1.000000009972868, "input_grad": false}
+{"id": "pattern/embedding_mean/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/embedding_mean/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_mean/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_mean/large/fp32", "out_err": 7.289614859293022e-08, "grad_err": 1.79005877556496e-07, "worst": "grad 0.weight", "ratio": 0.9999999949030133, "input_grad": false}
+{"id": "pattern/embedding_mean/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/embedding_mean/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_mean/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_bag/small/fp32", "error": "NotImplementedError: The operator 'aten::_embedding_bag' is not currently implemented for the MPS device. If you want this op to be added in priority during the prototype phase of this feature, please comment on https://github.com/pytorch/pytorch/issues/77764. As a temporary fix, you can set the environment variable `PY"}
+{"id": "pattern/embedding_bag/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/embedding_bag/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_bag/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_bag/large/fp32", "error": "NotImplementedError: The operator 'aten::_embedding_bag' is not currently implemented for the MPS device. If you want this op to be added in priority during the prototype phase of this feature, please comment on https://github.com/pytorch/pytorch/issues/77764. As a temporary fix, you can set the environment variable `PY"}
+{"id": "pattern/embedding_bag/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/embedding_bag/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/embedding_bag/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_fused/small/fp32", "out_err": 6.815547527758229e-08, "grad_err": 1.577289878833349, "worst": "grad n1.weight", "ratio": 0.9310215207843249, "input_grad": false}
+{"id": "pattern/gpt_block_fused/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_block_fused/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_fused/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_fused/large/fp32", "out_err": 6.363387990958749e-08, "grad_err": 1.06334979856902, "worst": "grad n1.weight", "ratio": 0.2620688016935033, "input_grad": false}
+{"id": "pattern/gpt_block_fused/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_block_fused/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_fused/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_manual/small/fp32", "out_err": 6.85133749465094e-08, "grad_err": 1.0119121111241578, "worst": "grad n1.bias", "ratio": 0.052633801348298793, "input_grad": false}
+{"id": "pattern/gpt_block_manual/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_block_manual/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_manual/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_manual/large/fp32", "out_err": 6.344743447421371e-08, "grad_err": 0.9993126189205388, "worst": "grad n1.weight", "ratio": 0.016226442731845342, "input_grad": false}
+{"id": "pattern/gpt_block_manual/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_block_manual/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_block_manual/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/vit_block/small/fp32", "out_err": 6.597782285077472e-08, "grad_err": 1.957005273201389, "worst": "grad n1.weight", "ratio": 1.4638735593227081, "input_grad": false}
+{"id": "pattern/vit_block/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/vit_block/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/vit_block/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/vit_block/large/fp32", "out_err": 6.268317365398986e-08, "grad_err": 1.0000179464586716, "worst": "grad n1.bias", "ratio": 0.001156805794964604, "input_grad": false}
+{"id": "pattern/vit_block/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/vit_block/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/vit_block/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/swiglu_block/small/fp32", "out_err": 5.5486873561323654e-08, "grad_err": 1.39904221406143, "worst": "grad n1.weight", "ratio": 1.2715217834488883, "input_grad": false}
+{"id": "pattern/swiglu_block/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/swiglu_block/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/swiglu_block/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/swiglu_block/large/fp32", "out_err": 5.001243817466529e-08, "grad_err": 1.0073320365046519, "worst": "grad n1.bias", "ratio": 0.07723439793293146, "input_grad": false}
+{"id": "pattern/swiglu_block/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/swiglu_block/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/swiglu_block/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_tied_embedding/small/fp32", "out_err": 1.1559222847816108e-07, "grad_err": 3.1926335922814104e-07, "worst": "grad b.n2.bias", "ratio": 1.0000000845493657, "input_grad": false}
+{"id": "pattern/gpt_tied_embedding/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_tied_embedding/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_tied_embedding/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_tied_embedding/large/fp32", "out_err": 1.1829982749106054e-07, "grad_err": 6.580056915380852e-07, "worst": "grad b.qkv.weight", "ratio": 0.9999999886833385, "input_grad": false}
+{"id": "pattern/gpt_tied_embedding/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_tied_embedding/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_tied_embedding/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_untied/small/fp32", "out_err": 1.257716758901641e-07, "grad_err": 4.446168511127715e-07, "worst": "grad b.n1.weight", "ratio": 0.9999999679430919, "input_grad": false}
+{"id": "pattern/gpt_untied/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_untied/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_untied/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_untied/large/fp32", "out_err": 1.2634208996631966e-07, "grad_err": 6.811436131960005e-07, "worst": "grad b.o.weight", "ratio": 1.0000000712941763, "input_grad": false}
+{"id": "pattern/gpt_untied/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gpt_untied/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gpt_untied/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/encoder_layer/small/fp32", "out_err": 5.640235964107025e-08, "grad_err": 1.395200029843005, "worst": "grad norm1.weight", "ratio": 0.9873437868334624, "input_grad": false}
+{"id": "pattern/encoder_layer/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/encoder_layer/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/encoder_layer/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/encoder_layer/large/fp32", "out_err": 5.2399265651210735e-08, "grad_err": 1.0156058224019537, "worst": "grad norm1.bias", "ratio": 0.05376945126864652, "input_grad": false}
+{"id": "pattern/encoder_layer/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/encoder_layer/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/encoder_layer/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/attention_bool_mask/small/fp32", "out_err": 5.757739807051969e-07, "grad_err": 4.92595915605957e-06, "worst": "grad q", "ratio": 1.0000026352101898, "input_grad": false}
+{"id": "pattern/attention_bool_mask/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/attention_bool_mask/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/attention_bool_mask/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/attention_bool_mask/large/fp32", "out_err": 1.0273942393791045e-06, "grad_err": 5.388214356108067e-06, "worst": "grad k", "ratio": 1.0000002095926563, "input_grad": false}
+{"id": "pattern/attention_bool_mask/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/attention_bool_mask/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/attention_bool_mask/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rotary_attention/small/fp32", "out_err": 1.624334637772543e-07, "grad_err": 1.65617926619224e-07, "worst": "grad input0", "ratio": 1.0000000072649717, "input_grad": true}
+{"id": "pattern/rotary_attention/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/rotary_attention/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rotary_attention/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rotary_attention/large/fp32", "out_err": 5.220550705451526e-07, "grad_err": 9.885392954231358e-07, "worst": "grad w", "ratio": 1.0000000750257267, "input_grad": false}
+{"id": "pattern/rotary_attention/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/rotary_attention/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/rotary_attention/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm/small/fp32", "out_err": 1.8264167860286876e-07, "grad_err": 2.9397253447109004e-07, "worst": "grad input0", "ratio": 0.9999999627115161, "input_grad": true}
+{"id": "pattern/lstm/small/compile", "out_err": 1.8264167860286876e-07, "grad_err": 2.9397253447109004e-07, "worst": "grad input0", "ratio": 0.9999999627115161, "input_grad": true}
+{"id": "pattern/lstm/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm/large/fp32", "out_err": 1.8432667484586046e-07, "grad_err": 8.527962454491026e-07, "worst": "grad rnn.weight_hh_l1", "ratio": 1.000000056862586, "input_grad": false}
+{"id": "pattern/lstm/large/compile", "out_err": 1.8432667484586046e-07, "grad_err": 8.527962454491026e-07, "worst": "grad rnn.weight_hh_l1", "ratio": 1.000000056862586, "input_grad": false}
+{"id": "pattern/lstm/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm_bidirectional/small/fp32", "out_err": 1.551162010735443e-07, "grad_err": 2.904030962571577e-07, "worst": "grad input0", "ratio": 1.0000000054717633, "input_grad": true}
+{"id": "pattern/lstm_bidirectional/small/compile", "out_err": 1.551162010735443e-07, "grad_err": 2.904030962571577e-07, "worst": "grad input0", "ratio": 1.0000000054717633, "input_grad": true}
+{"id": "pattern/lstm_bidirectional/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm_bidirectional/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm_bidirectional/large/fp32", "out_err": 1.5983498325745465e-07, "grad_err": 8.505741080154158e-07, "worst": "grad rnn.weight_ih_l0_reverse", "ratio": 1.0000000529277218, "input_grad": false}
+{"id": "pattern/lstm_bidirectional/large/compile", "out_err": 1.5983498325745465e-07, "grad_err": 8.505741080154158e-07, "worst": "grad rnn.weight_ih_l0_reverse", "ratio": 1.0000000529277218, "input_grad": false}
+{"id": "pattern/lstm_bidirectional/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/lstm_bidirectional/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gru/small/fp32", "out_err": 1.1532651881948022e-07, "grad_err": 1.5357431958346987e-07, "worst": "grad rnn.weight_hh_l0", "ratio": 1.0000000034426249, "input_grad": false}
+{"id": "pattern/gru/small/compile", "out_err": 1.1532651881948022e-07, "grad_err": 1.5357431958346987e-07, "worst": "grad rnn.weight_hh_l0", "ratio": 1.0000000034426249, "input_grad": false}
+{"id": "pattern/gru/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gru/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gru/large/fp32", "out_err": 1.2062351471056762e-07, "grad_err": 2.3068086827922793e-07, "worst": "grad rnn.weight_hh_l0", "ratio": 0.9999999929731993, "input_grad": false}
+{"id": "pattern/gru/large/compile", "out_err": 1.2062351471056762e-07, "grad_err": 2.3068086827922793e-07, "worst": "grad rnn.weight_hh_l0", "ratio": 0.9999999929731993, "input_grad": false}
+{"id": "pattern/gru/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gru/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_smooth/small/fp32", "out_err": 3.406838390161142e-08, "grad_err": 1.951340359925362e-07, "worst": "grad w", "ratio": 0.9999999928285492, "input_grad": false}
+{"id": "pattern/cross_entropy_smooth/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cross_entropy_smooth/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_smooth/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_smooth/large/fp32", "out_err": 9.140460464376637e-08, "grad_err": 4.155825819059367e-07, "worst": "grad w", "ratio": 0.9999999837856597, "input_grad": false}
+{"id": "pattern/cross_entropy_smooth/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cross_entropy_smooth/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_smooth/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_ignore/small/fp32", "out_err": 1.3374630449871492e-08, "grad_err": 1.652846645439895e-07, "worst": "grad input0", "ratio": 1.000000076503883, "input_grad": true}
+{"id": "pattern/cross_entropy_ignore/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cross_entropy_ignore/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_ignore/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_ignore/large/fp32", "out_err": 2.513901812980719e-08, "grad_err": 2.9159959632065285e-07, "worst": "grad input0", "ratio": 0.9999999812305578, "input_grad": true}
+{"id": "pattern/cross_entropy_ignore/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cross_entropy_ignore/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cross_entropy_ignore/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bce_logits_posweight/small/fp32", "out_err": 1.4271234859596164e-07, "grad_err": 8.887017322013929e-08, "worst": "grad w", "ratio": 1.0000000259125732, "input_grad": false}
+{"id": "pattern/bce_logits_posweight/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/bce_logits_posweight/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bce_logits_posweight/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bce_logits_posweight/large/fp32", "out_err": 1.1922983946218795e-08, "grad_err": 9.36973526992578e-08, "worst": "grad input0", "ratio": 0.9999999978488173, "input_grad": true}
+{"id": "pattern/bce_logits_posweight/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/bce_logits_posweight/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bce_logits_posweight/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/huber/small/fp32", "out_err": 7.65880771384263e-08, "grad_err": 4.7570969757895676e-08, "worst": "grad w", "ratio": 1.0000000105008957, "input_grad": false}
+{"id": "pattern/huber/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/huber/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/huber/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/huber/large/fp32", "out_err": 6.860549756212017e-08, "grad_err": 1.7617727038466776e-07, "worst": "grad w", "ratio": 0.9999999809437357, "input_grad": false}
+{"id": "pattern/huber/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/huber/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/huber/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/sum_over_batch_and_space/small/fp32", "out_err": 1.0047391088246605e-07, "grad_err": 1.473773147211937e-07, "worst": "grad w", "ratio": 0.9999998842981926, "input_grad": false}
+{"id": "pattern/sum_over_batch_and_space/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/sum_over_batch_and_space/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/sum_over_batch_and_space/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/sum_over_batch_and_space/large/fp32", "out_err": 6.628199616929389e-08, "grad_err": 1.4077624083327016e-07, "worst": "grad w", "ratio": 0.9999999251770035, "input_grad": false}
+{"id": "pattern/sum_over_batch_and_space/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/sum_over_batch_and_space/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/sum_over_batch_and_space/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mean_var/small/fp32", "out_err": 7.758747863974154e-08, "grad_err": 2.0363679496126625e-07, "worst": "grad w", "ratio": 0.9999999675937404, "input_grad": false}
+{"id": "pattern/mean_var/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/mean_var/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mean_var/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mean_var/large/fp32", "out_err": 5.623011389025325e-08, "grad_err": 4.2890729837299184e-07, "worst": "grad w", "ratio": 1.0000000306404122, "input_grad": false}
+{"id": "pattern/mean_var/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/mean_var/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/mean_var/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/norm_normalize/small/fp32", "out_err": 9.805863136251543e-08, "grad_err": 1.306710122638196e-07, "worst": "grad input0", "ratio": 1.0000000331389967, "input_grad": true}
+{"id": "pattern/norm_normalize/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/norm_normalize/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/norm_normalize/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/norm_normalize/large/fp32", "out_err": 1.225723332303583e-07, "grad_err": 2.463442580326363e-07, "worst": "grad w", "ratio": 1.0000000103243603, "input_grad": false}
+{"id": "pattern/norm_normalize/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/norm_normalize/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/norm_normalize/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/logsumexp_logsoftmax/small/fp32", "out_err": 1.3356721316242908e-07, "grad_err": 1.7459173946080055e-07, "worst": "grad input0", "ratio": 0.9999999616327642, "input_grad": true}
+{"id": "pattern/logsumexp_logsoftmax/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/logsumexp_logsoftmax/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/logsumexp_logsoftmax/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/logsumexp_logsoftmax/large/fp32", "out_err": 1.4461185536959828e-07, "grad_err": 3.9179739596266234e-07, "worst": "grad w", "ratio": 0.9999999392733279, "input_grad": false}
+{"id": "pattern/logsumexp_logsoftmax/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/logsumexp_logsoftmax/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/logsumexp_logsoftmax/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cumsum_cumprod/small/fp32", "out_err": 1.217393497492276e-07, "grad_err": 8.636537823323296e-08, "worst": "grad w", "ratio": 0.999999984447252, "input_grad": false}
+{"id": "pattern/cumsum_cumprod/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cumsum_cumprod/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cumsum_cumprod/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cumsum_cumprod/large/fp32", "out_err": 8.304926890066556e-08, "grad_err": 8.180861870374763e-08, "worst": "grad w", "ratio": 1.0000000256315482, "input_grad": false}
+{"id": "pattern/cumsum_cumprod/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cumsum_cumprod/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cumsum_cumprod/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gather_scatter_add/small/fp32", "out_err": 5.806435839509358e-08, "grad_err": 3.605552386548706e-08, "worst": "grad w", "ratio": 0.999999995274299, "input_grad": false}
+{"id": "pattern/gather_scatter_add/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gather_scatter_add/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gather_scatter_add/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gather_scatter_add/large/fp32", "out_err": 6.224929848427081e-08, "grad_err": 8.714882080037151e-08, "worst": "grad w", "ratio": 0.9999999931253379, "input_grad": false}
+{"id": "pattern/gather_scatter_add/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/gather_scatter_add/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/gather_scatter_add/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/index_add_graph/small/fp32", "out_err": 1.495339031177412e-07, "grad_err": 9.855522738079223e-08, "worst": "grad w", "ratio": 0.9999999976190331, "input_grad": true}
+{"id": "pattern/index_add_graph/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/index_add_graph/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/index_add_graph/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/index_add_graph/large/fp32", "out_err": 4.519989149758457e-07, "grad_err": 2.408886705015233e-07, "worst": "grad w", "ratio": 0.9999999838932994, "input_grad": false}
+{"id": "pattern/index_add_graph/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/index_add_graph/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/index_add_graph/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/topk_sort/small/fp32", "out_err": 5.3240155348451255e-08, "grad_err": 3.4051564377274086e-08, "worst": "grad w", "ratio": 0.9999999985314499, "input_grad": false}
+{"id": "pattern/topk_sort/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/topk_sort/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/topk_sort/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/topk_sort/large/fp32", "out_err": 8.404426172883158e-08, "grad_err": 2.7550541988909784e-07, "worst": "grad w", "ratio": 1.0000000145590136, "input_grad": false}
+{"id": "pattern/topk_sort/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/topk_sort/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/topk_sort/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/max_amax/small/fp32", "out_err": 4.75772469895294e-08, "grad_err": 2.7131897472316614e-08, "worst": "grad w", "ratio": 0.999999997770716, "input_grad": false}
+{"id": "pattern/max_amax/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/max_amax/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/max_amax/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/max_amax/large/fp32", "out_err": 8.904485138234841e-08, "grad_err": 1.9549420807267956e-07, "worst": "grad w", "ratio": 1.0000000129229383, "input_grad": false}
+{"id": "pattern/max_amax/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/max_amax/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/max_amax/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/einsum_bilinear/small/fp32", "out_err": 7.578088037591641e-08, "grad_err": 6.224061451784127e-08, "worst": "grad w", "ratio": 0.999999999494961, "input_grad": false}
+{"id": "pattern/einsum_bilinear/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/einsum_bilinear/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/einsum_bilinear/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/einsum_bilinear/large/fp32", "out_err": 1.217985701309451e-07, "grad_err": 4.0643473391330304e-07, "worst": "grad w", "ratio": 1.0000000044172555, "input_grad": false}
+{"id": "pattern/einsum_bilinear/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/einsum_bilinear/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/einsum_bilinear/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bmm_transposed/small/fp32", "out_err": 1.0922406579791577e-07, "grad_err": 1.636290947949356e-07, "worst": "grad w", "ratio": 0.9999999958168423, "input_grad": false}
+{"id": "pattern/bmm_transposed/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/bmm_transposed/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bmm_transposed/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bmm_transposed/large/fp32", "out_err": 1.7921628401797254e-07, "grad_err": 3.0232615398410734e-07, "worst": "grad w", "ratio": 1.0000000218593932, "input_grad": false}
+{"id": "pattern/bmm_transposed/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/bmm_transposed/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/bmm_transposed/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/slices_and_cat/small/fp32", "out_err": 4.571259885058003e-08, "grad_err": 5.570794336164953e-08, "worst": "grad w", "ratio": 0.9999999965534784, "input_grad": false}
+{"id": "pattern/slices_and_cat/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/slices_and_cat/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/slices_and_cat/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/slices_and_cat/large/fp32", "out_err": 5.4372489888975206e-08, "grad_err": 9.477195845561791e-08, "worst": "grad w", "ratio": 0.9999999921022856, "input_grad": false}
+{"id": "pattern/slices_and_cat/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/slices_and_cat/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/slices_and_cat/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/where_masked_fill/small/fp32", "out_err": 2.1575539461711435e-08, "grad_err": 4.4415491691565514e-08, "worst": "grad w", "ratio": 0.9999999935411079, "input_grad": false}
+{"id": "pattern/where_masked_fill/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/where_masked_fill/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/where_masked_fill/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/where_masked_fill/large/fp32", "out_err": 2.5404548906621705e-08, "grad_err": 1.1868769951451459e-07, "worst": "grad w", "ratio": 1.0000000150777402, "input_grad": false}
+{"id": "pattern/where_masked_fill/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/where_masked_fill/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/where_masked_fill/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations/small/fp32", "out_err": 7.72412070425398e-08, "grad_err": 8.250761182303908e-08, "worst": "grad w", "ratio": 0.9999999824878043, "input_grad": false}
+{"id": "pattern/activations/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/activations/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations/large/fp32", "out_err": 1.074083778068692e-07, "grad_err": 3.061354980983175e-07, "worst": "grad w", "ratio": 0.9999999777807687, "input_grad": false}
+{"id": "pattern/activations/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/activations/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations_permuted/small/fp32", "out_err": 0.5399552281286571, "grad_err": 0.3047207862582964, "worst": "grad w", "ratio": 0.6952792137417035, "input_grad": false}
+{"id": "pattern/activations_permuted/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/activations_permuted/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations_permuted/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations_permuted/large/fp32", "out_err": 0.571495947393947, "grad_err": 1.0691462235631692, "worst": "grad w", "ratio": 2.0691462235631692, "input_grad": true}
+{"id": "pattern/activations_permuted/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/activations_permuted/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/activations_permuted/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cdist_rbf/small/fp32", "error": "NotImplementedError: The operator 'aten::_cdist_backward' is not currently implemented for the MPS device. If you want this op to be added in priority during the prototype phase of this feature, please comment on https://github.com/pytorch/pytorch/issues/77764. As a temporary fix, you can set the environment variable `P"}
+{"id": "pattern/cdist_rbf/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cdist_rbf/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cdist_rbf/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cdist_rbf/large/fp32", "out_err": 7.948098779527426e-08, "grad_err": 1.373444786457202e-07, "worst": "grad c", "ratio": 0.9999999629569851, "input_grad": false}
+{"id": "pattern/cdist_rbf/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/cdist_rbf/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/cdist_rbf/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/fft_filter/small/fp32", "out_err": 2.0814412139827984e-07, "grad_err": 2.2646541080586907e-07, "worst": "grad input0", "ratio": 0.999999835899671, "input_grad": true}
+{"id": "pattern/fft_filter/small/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/fft_filter/small/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/fft_filter/small/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/fft_filter/large/fp32", "out_err": 2.2294655435986347e-07, "grad_err": 2.2780030592184185e-07, "worst": "grad input0", "ratio": 0.9999998354342324, "input_grad": true}
+{"id": "pattern/fft_filter/large/compile", "error": "BackendCompilerFailed: backend='inductor' raised: AssertionError: Device mps not supported Set TORCH_LOGS=\"+dynamo\" and TORCHDYNAMO_VERBOSE=1 for more information You can suppress this exception and fall back to eager by setting: import torch._dynamo torch._dynamo.config.suppress_errors = True"}
+{"id": "pattern/fft_filter/large/fp16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}
+{"id": "pattern/fft_filter/large/bf16", "error": "RuntimeError: User specified an unsupported autocast device_type 'mps'"}

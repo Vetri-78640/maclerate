@@ -1,0 +1,5 @@
+{"id": "published/188335_grouped_conv_tall", "wrong": true, "rel_err": 1.0058779240436488, "confirmed": true}
+{"id": "published/190056_lstm_dropout_backward", "wrong": true, "rel_err": 0.25977795136077425, "confirmed": true}
+{"id": "published/190061_embedding_bag_scale_grad", "wrong": true, "rel_err": 1.0, "confirmed": true}
+{"id": "published/201455_compile_index_add", "wrong": true, "rel_err": 63.0, "confirmed": true}
+{"id": "published/201764_interpolate_linear", "wrong": true, "rel_err": 0.03912678245528275, "confirmed": true}
