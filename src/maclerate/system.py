@@ -24,6 +24,7 @@ def system_info():
     info = {
         "platform": platform.system(),
         "machine": platform.machine(),
+        "macos": platform.mac_ver()[0] or None,
         "chip": _sysctl("machdep.cpu.brand_string"),
         "memory_gb": round(int(mem) / 2**30, 1) if mem and mem.isdigit() else None,
         "cpu_cores": _sysctl("hw.ncpu"),

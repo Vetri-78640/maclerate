@@ -7,7 +7,7 @@
 
 `maclerate` trains your model for a few dozen steps under different precisions, times each one, and keeps a faster configuration only if it passes a correctness gate: finite losses, the same first-step loss as fp32, and the same training progress as fp32. If nothing is clearly faster and correct, it tells you to stay with fp32.
 
-> **Status: early alpha.** Precision tuning, the correctness gate, the batch-size sweep and the `torch.compile` probe work and are tested. Attention tuning is on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
+> **Status: early alpha.** Precision tuning, the correctness gate, the batch-size sweep, the `torch.compile` probe and `maclerate doctor` work and are tested. Attention tuning is on the [roadmap](docs/ROADMAP.md). Everything below describes what exists today.
 
 ## Why this exists
 
@@ -136,12 +136,50 @@ best: fp32 (no passing candidate was at least 1.10x faster)
 
 The compiled model raised no error and returned the right loss, but one gradient was 8 times too large. With torch 2.16 the same model is correct. The compiled model becomes a candidate only if its loss and every gradient match the normal model on the first batch; otherwise the report says why, including the error text when compiling fails. It is off by default because compiling takes extra time. `probe_compile(model, loss_fn, batch)` runs the check alone. Both call `torch.compiler.reset()`, so functions you compiled earlier are compiled again on their next call.
 
+## Is your torch version training correctly?
+
+Some torch versions compute a wrong gradient on Apple GPUs without any error ([study](experiments/mps_correctness/)). `maclerate doctor` runs the twelve known cases as small checks on your machine, in a few seconds:
+
+```
+$ maclerate doctor
+maclerate doctor: Apple M3 Pro, macOS 27.3, torch 2.10.0
+
+wrong    LayerNorm whose input needs no gradient       error 1
+         fix: call x.requires_grad_() on its input, or use torch 2.13 or newer (pytorch #183825)
+ok       Linear with bias
+ok       Linear with a transposed weight
+wrong    attention on permuted inputs                  error 0.77
+         fix: call .contiguous() on q, k and v, or use torch 2.12 or newer (pytorch #181133)
+...
+Wrong on this machine: 10 of 12 checks.
+These give no error message. Your model is affected only if it does the same thing.
+```
+
+To check your own model, compare one training step with the CPU ([example](examples/05_doctor.py)):
+
+```python
+from maclerate import doctor
+
+print(doctor(model, loss_fn, batch))
+```
+
+```
+your model: wrong, 2 of 4 gradients are wrong and the loss is right
+         1.weight (LayerNorm) error 47
+         1.bias (LayerNorm) error 15
+```
+
+Here a new LayerNorm and head sit on a frozen body. With torch 2.16 the same model is correct. The size of this error changes from run to run, because the faulty step reads whatever is left in GPU memory.
+
+"ok" means correct for the shapes that were tried. The command exits with 1 if a check is wrong and 2 without an Apple GPU. On torch 2.16 one check is still wrong: `embedding_bag` with `scale_grad_by_freq`. The versions in the fixes come from tests on one M3 Pro. Results from other Macs are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Measurement tools
 
 ```bash
 maclerate info            # chip, memory, torch and mlx versions, whether MPS is available
 maclerate bench           # matrix-multiply TFLOPS for fp32, fp16 and bf16: median, min and max of 5 runs
 maclerate bench --json    # the same, as a file you can contribute to results/
+maclerate doctor          # known silent errors, checked on this machine (--json for results/doctor/)
 maclerate table           # Markdown table of every file in results/
 ```
 
@@ -181,7 +219,7 @@ If your Mac or model behaves differently, that is useful: please [share a result
 
 | version | goal | tracking |
 |---|---|---|
-| done | precision tuning, correctness gate, report, batch-size sweep, `torch.compile` probe | issues #6, #7, #8, #9, #10, #12 |
+| done | precision tuning, correctness gate, report, batch-size sweep, `torch.compile` probe, `maclerate doctor` | issues #6, #7, #8, #9, #10, #12 |
 | v0.1 | community results table (repeated measurements are done) | [milestone](https://github.com/Vetri-78640/maclerate/milestone/1) |
 | v0.2 | batch-size sweep with out-of-memory handling | [milestone](https://github.com/Vetri-78640/maclerate/milestone/2) |
 | v0.3 | fused attention | [milestone](https://github.com/Vetri-78640/maclerate/milestone/3) |

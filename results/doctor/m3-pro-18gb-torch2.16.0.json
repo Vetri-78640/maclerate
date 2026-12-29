@@ -1,0 +1,114 @@
+{
+  "maclerate": "0.0.5",
+  "system": {
+    "platform": "Darwin",
+    "machine": "arm64",
+    "macos": "27.3",
+    "chip": "Apple M3 Pro",
+    "memory_gb": 18.0,
+    "cpu_cores": "11",
+    "python": "3.12.5",
+    "torch": "2.16.0",
+    "mlx": null,
+    "mps_available": true
+  },
+  "findings": [
+    {
+      "name": "LayerNorm whose input needs no gradient",
+      "status": "ok",
+      "error": 1.1069432902397753e-07,
+      "issue": 183825,
+      "advice": "call x.requires_grad_() on its input, or use torch 2.13 or newer",
+      "detail": ""
+    },
+    {
+      "name": "Linear with bias",
+      "status": "ok",
+      "error": 1.0102760094554055e-07,
+      "issue": 192934,
+      "advice": "write x @ w.T + b instead; seen on virtual Macs with macOS 26, such as GitHub's runners",
+      "detail": ""
+    },
+    {
+      "name": "Linear with a transposed weight",
+      "status": "ok",
+      "error": 0.0,
+      "issue": 161640,
+      "advice": "call .contiguous() on the weight, or use torch 2.10 or newer",
+      "detail": ""
+    },
+    {
+      "name": "attention on permuted inputs",
+      "status": "ok",
+      "error": 1.0973336316534118e-07,
+      "issue": 181133,
+      "advice": "call .contiguous() on q, k and v, or use torch 2.12 or newer",
+      "detail": ""
+    },
+    {
+      "name": "gradient of a multilayer LSTM with dropout",
+      "status": "ok",
+      "error": 2.3709269480119744e-05,
+      "issue": 190056,
+      "advice": "stack one-layer LSTMs with nn.Dropout between them, or use torch 2.14.1 or newer",
+      "detail": ""
+    },
+    {
+      "name": "multilayer LSTM with dropout in eval mode",
+      "status": "ok",
+      "error": 7.824855048245842e-08,
+      "issue": 180744,
+      "advice": "set lstm.dropout = 0 for evaluation, or use torch 2.13 or newer",
+      "detail": ""
+    },
+    {
+      "name": "grouped convolution with a tall kernel",
+      "status": "ok",
+      "error": 3.013813591493578e-08,
+      "issue": 188335,
+      "advice": "use torch 2.14.1 or newer",
+      "detail": ""
+    },
+    {
+      "name": "1D linear interpolation",
+      "status": "ok",
+      "error": 0.0,
+      "issue": 201764,
+      "advice": "use torch 2.16 or newer",
+      "detail": ""
+    },
+    {
+      "name": "embedding_bag with scale_grad_by_freq",
+      "status": "wrong",
+      "error": 1.0,
+      "issue": 190061,
+      "advice": "do not use scale_grad_by_freq; still wrong in torch 2.16",
+      "detail": ""
+    },
+    {
+      "name": "torch.compile: bias of a convolution",
+      "status": "ok",
+      "error": 6.620058134747657e-08,
+      "issue": null,
+      "advice": "do not compile models with convolutions, or use torch 2.12 or newer",
+      "detail": ""
+    },
+    {
+      "name": "torch.compile: sum over a broadcast",
+      "status": "ok",
+      "error": 0.0,
+      "issue": 170360,
+      "advice": "do not compile the model, or use torch 2.12 or newer",
+      "detail": ""
+    },
+    {
+      "name": "torch.compile: index_add after a mean",
+      "status": "ok",
+      "error": 0.0,
+      "issue": 201455,
+      "advice": "do not compile the model, or use torch 2.16 or newer",
+      "detail": ""
+    }
+  ],
+  "model": null
+}

@@ -18,4 +18,6 @@ Each precision is the median, minimum and maximum TFLOPS over `repeats` runs. A 
 
 Rules: name the file `<chip>-<memory>gb.json`; run it on an otherwise idle machine; do not edit the numbers; do not add personal information. A value like `"failed: RuntimeError"` is welcome, it is a result too.
 
+The folder [doctor/](doctor/) holds the output of `maclerate doctor --json`, one file per Mac and torch version.
+
 The format is checked in CI against [schema.json](schema.json), and files with home-directory paths or email addresses fail. After adding a file, regenerate the table with `maclerate table > results/TABLE.md`; CI fails if it is stale.

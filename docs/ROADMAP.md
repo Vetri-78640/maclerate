@@ -18,6 +18,7 @@ Each milestone is tracked as a GitHub milestone with issues. Dates are not promi
 - [ ] Fused attention (`scaled_dot_product_attention`) detection and swap suggestions
 - [x] `torch.compile` probe: does it work on this torch and chip, and does it help
 - [ ] Memory format and optimizer options
+- [x] `maclerate doctor`: known silent errors on this machine, and one step of your model against the CPU
 
 ## v0.4 - laptop reality
 - [ ] Sustained versus burst throughput (thermal throttling)

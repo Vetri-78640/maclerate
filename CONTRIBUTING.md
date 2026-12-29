@@ -9,6 +9,8 @@ Thank you for helping. Small contributions count.
 3. Close other heavy apps first. The command already repeats each measurement 5 times; if min and max differ by more than about 5 percent, something else was using the machine, so run it again.
 4. Open a pull request. The file must match [results/README.md](results/README.md). No personal information belongs in it; check the file before you submit. Then run `maclerate table > results/TABLE.md` and commit the table too.
 
+Also useful, and it takes a few seconds: `maclerate doctor --json > results/doctor/<chip>-<memory>gb-torch<version>.json`. It shows which known silent errors your chip, macOS and torch version have. All results so far come from one M3 Pro, so an M1, M2 or M4 is the most helpful. A clean result counts too.
+
 ## code contributions
 
 - Open an issue first for anything larger than a bug fix, so we agree on the design.

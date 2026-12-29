@@ -38,6 +38,14 @@ def _step(model, call, loss_fn, batch, device, seed):
     return loss.item(), {n: p.grad.detach().clone() for n, p in model.named_parameters() if p.grad is not None}
 
 
+def _gradient_errors(expected, got):
+    """Relative error of every gradient. Gradients that are zero up to rounding are measured against the total norm."""
+    norms = {n: g.norm().item() for n, g in expected.items()}
+    floor = 1e-3 * sum(v * v for v in norms.values()) ** 0.5
+    return {n: (got[n].to(g.device) - g).norm().item() / max(norms[n], floor, 1e-30) if n in got else float("inf")
+            for n, g in expected.items()}
+
+
 def _difference(normal, compiled, loss_rtol, grad_rtol):
     """Describe the first way the compiled step differs from the normal one, or return None."""
     (loss, grads), (loss_c, grads_c) = normal, compiled
@@ -45,14 +53,12 @@ def _difference(normal, compiled, loss_rtol, grad_rtol):
         return f"compiled loss {loss_c:.6g} differs from {loss:.6g}"
     if grads.keys() != grads_c.keys():
         return "the compiled model gives gradients to a different set of parameters"
-    norms = {n: g.norm().item() for n, g in grads.items()}
-    floor = 1e-3 * sum(v * v for v in norms.values()) ** 0.5   # gradients that are zero up to rounding are not compared
-    errors = {n: (grads_c[n] - g).norm().item() / max(norms[n], floor, 1e-30) for n, g in grads.items()}
+    errors = _gradient_errors(grads, grads_c)
     bad = [n for n, e in errors.items() if not e <= grad_rtol]
     if bad:
         worst = max(bad, key=lambda n: errors[n])
         return (f"compiled gradient of {worst} is wrong: norm {grads_c[worst].norm().item():.4g} instead of "
-                f"{norms[worst]:.4g} ({len(bad)} of {len(errors)} parameters differ)")
+                f"{grads[worst].norm().item():.4g} ({len(bad)} of {len(errors)} parameters differ)")
     return None
 
 

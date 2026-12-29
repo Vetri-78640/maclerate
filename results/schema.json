@@ -11,6 +11,7 @@
       "properties": {
         "platform": {"type": "string"},
         "machine": {"type": "string"},
+        "macos": {"type": ["string", "null"]},
         "chip": {"type": ["string", "null"]},
         "memory_gb": {"type": ["number", "null"]},
         "cpu_cores": {"type": ["string", "integer", "null"]},
